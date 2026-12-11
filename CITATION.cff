@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript using the preferred citation."
+type: software
+title: "Equitable list coloring with square-root surplus at every order"
+authors:
+  - given-names: Qian
+    family-names: Peng
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - given-names: Peiwei
+    family-names: Wu
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+contact:
+  - given-names: Qian
+    family-names: Peng
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+version: "1.0.0"
+date-released: "2026-12-12"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - equitable list coloring
+  - equitable choosability
+  - maximum degree
+  - graph coloring
+  - matchings
+preferred-citation:
+  type: unpublished
+  title: "Equitable list coloring with square-root surplus at every order"
+  authors:
+    - given-names: Qian
+      family-names: Peng
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - given-names: Peiwei
+      family-names: Wu
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  year: 2026
+  month: 12
+  date-released: "2026-12-12"

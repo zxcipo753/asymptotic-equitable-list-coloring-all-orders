@@ -1,0 +1,31 @@
+{
+  "title": "Equitable list coloring with square-root surplus at every order",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "For every degree bound r ≥ 1 and every graph order n ≥ 1, ordinary equitable list coloring admits a sufficient threshold r + (2/√3)√r + O(1). The bounds k ≥ 19r/18, k ≥ 1 + 21r/20, and k ≥ (1 + ε)r + 8 + 1/(3ε) for ε > 0 are explicit and valid throughout this range. A Hall deletion count and mixed payments exclude high reachability in the accessible-class forest. In the complementary regime, repeated solo incidences force a matching of dominated children whose edges can be counted at short roots. Exact forest recurrences give equitable k-choosability for every k ≥ r + 1 through degree 21, extending the known exact range from degree 10. A three-path incidence construction exhibits the limitation of these inequalities at zero surplus.",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-12",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "equitable list coloring",
+    "equitable choosability",
+    "maximum degree",
+    "graph coloring",
+    "matchings",
+    "MSC 05C15"
+  ]
+}

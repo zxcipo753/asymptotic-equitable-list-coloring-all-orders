@@ -1,0 +1,2010 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\usepackage[unicode,hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Equitable list coloring with square-root surplus at every order},
+ pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Graph coloring, MSC 05C15}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{appendixtheorem}[lemma]{Theorem}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Bc}{\mathcal B}
+\newcommand{\chrg}{\operatorname{ch}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\N}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\definecolor{pine}{HTML}{1C6156}
+\definecolor{clay}{HTML}{994B2A}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{5pt}
+\title{Equitable list coloring with square-root surplus\\at every order}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 12, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A graph of order \(n\) is equitably \(k\)-choosable if every assignment of
+\(k\)-element color lists admits a proper coloring in which each color occurs
+at most \(\ceil{n/k}\) times. For maximum degree at most \(r\), we give a
+sufficient threshold \(r+(2/\sqrt3)\sqrt r+O(1)\), with an explicit formula
+valid at every degree and order. The bounds \(k\ge19r/18\) and
+\(k\ge 1+21r/20\) also suffice. In the accessible-class forest of Kierstead
+and Kostochka, a mixed charge eliminates the high-reachability case. In the
+remaining case repeated solo incidences force a matching of dominated
+children. Counting edges from these children at the short classes gives the
+square-root estimate. Exact finite recurrences complete the affine bounds
+and establish the conjectured threshold \(r+1\) for \(1\le r\le21\).
+A three-path example identifies a limitation of the same counting method at
+zero surplus.
+\end{abstract}
+\begin{center}\small
+\emph{2020 Mathematics Subject Classification.} 05C15.\\
+\emph{Keywords.} Equitable list coloring, maximum degree, graph coloring, matchings.
+\end{center}
+
+\section{Introduction}
+A common palette of \(k>\Delta(G)\) colors permits a proper coloring of \(G\)
+whose class sizes differ by at most one, by the Hajnal--Szemer\'edi theorem
+\cite{HS}. What balance remains possible if each vertex brings its own
+palette? For a finite simple graph of order \(n\ge1\), a \(k\)-list assignment
+\(L\) gives each vertex \(v\) a set \(L(v)\) of \(k\) names. An equitable
+\(L\)-coloring picks a name from each list, uses different names on adjacent
+vertices, and uses each name at most \(s=\ceil{n/k}\) times. A graph admitting
+such a coloring for every \(k\)-list assignment is \emph{equitably
+\(k\)-choosable}. The bound on each class uses the actual \(k\) throughout.
+Kostochka, Pelsmajer and West (KPW) \cite{KPW} conjectured that \(k\ge r+1\)
+suffices whenever \(\Delta(G)\le r\). Identical lists on \(K_{r+1}\)
+show why one cannot lower this threshold.
+
+Pelsmajer \cite{Pelsmajer} and, independently, Wang and Lih \cite{WL}
+settled the subcubic case. Kierstead and Kostochka
+\cite[Theorem~4(a),(b)]{KK13} proved the conjecture through \(r=7\)
+at every order.
+Their sufficient bound for \(r\le30\) is \(r+1+(r-1)/7\), and for \(r\ge31\)
+it is \(7r/6\). At large orders their Theorem~4(c) gives \(r+2\) when \(n\ge r^3\), and Theorem~4(d)
+gives \(r+1\) when \(\omega(G)\le r\) and \(n\ge3(r+1)r^8\).
+The planar and sparse settings admit other estimates
+\cite{KKXplanar,KKXsparse}. Correspondence assignments lead to a separate
+equity problem \cite{KKXDP}.
+
+The dependence on graph order matters for smaller surpluses. Peng and Wu
+\cite[Corollary~2]{PWlinear} proved that \(k\ge r+1+\ceil{\eta r}\)
+suffices for \(0<\eta\le1\) at capacity \(s\ge\ceil{(1+2\eta)/(4\eta^2)}\).
+Their Corollary~4 already gives \(k=r+1+\ceil{\sqrt r}\) when
+\(s\ge\ceil{r/4+\sqrt r/2}\), which requires order quadratic in \(r\).
+At arbitrary order their Theorems~1 and~2 in \cite{PWall} give a
+sufficient surplus \(O\bigl(r(\log\log\log r/\log\log r)^{1/4}\bigr)\)
+for sufficiently large \(r\).
+
+The closest unrestricted bound comes from strong equity. Write \(n=qk+b\)
+with \(1\le b\le k\). For sufficiently large \(r\), Peng and Wu
+\cite[Theorem~1]{PWstrong} proved that \(k\ge r+C r^{17/18}(\log r)^{1/18}\)
+ensures a proper list coloring with at most \(q+1=\ceil{n/k}\) vertices
+of each color and at most \(b\) colors attaining this ceiling. The first
+condition gives ordinary equitable \(k\)-choosability at the same threshold.
+Under additional hypotheses on the density, clique number or fractional
+chromatic number of each color support, strong equity holds even for
+\(k\ge\max\{k_0,r+1\}\) \cite[Theorem~1]{PWsupport}.
+
+Both unrestricted predecessors already give limiting coefficient one for
+sufficiently large \(r\), with no explicit degree cutoff. For ordinary
+equitable \(k\)-choosability, Theorem~\ref{th:all} lowers the all-orders
+surplus exponent from \(17/18\) to \(1/2\), with leading constant
+\(2/\sqrt3\). Its elementary deterministic proof gives explicit affine
+bounds, including the coefficient \(1+\varepsilon\) with intercept
+\(8+1/(3\varepsilon)\), for every \(r\ge1\) and every \(n\ge1\).
+
+The structural statement uses a coloring with one class of size \(s+1\).
+A used class is \emph{accessible} if successive single-vertex moves lead
+from it to a nonempty class with room. Write \(b\) for the number of
+inaccessible classes and \(b'\) for the number reachable from the excess
+class. We choose the coloring to maximize first the number of nonempty
+short classes and then the number of vertices in accessible classes
+(Section~\ref{sec:forest}). In this setting
+\cite[Proposition~22]{KK13} gives \(b>(2s+1)g\) if \(b+b'\ge r\), where
+\(g=k-r-1\). We can exclude the entire regime.
+\begin{theorem}[High reachability]\label{th:high}
+Fix integers \(r\ge1\) and \(k=r+1+g\) with \(g\ge0\). In an edge-minimal
+counterexample with \(s\ge3\), every extremal coloring just described
+satisfies \(b+b'<r\).
+\end{theorem}
+\begin{theorem}[All orders]\label{th:all}
+Let \(r\ge1\) be an integer and \(G\) a finite simple graph of order \(n\ge1\)
+with \(\Delta(G)\le r\). Each of the following conditions suffices for
+equitable \(k\)-choosability.
+\[
+ k\ge\left\lceil\frac{19r}{18}\right\rceil,\qquad
+ k\ge1+\left\lceil\frac{21r}{20}\right\rceil,\qquad
+ k\ge r+1+\left\lceil\frac{17+\sqrt{48r+481}}6\right\rceil .
+\]
+The last threshold is \(r+(2/\sqrt3)\sqrt r+O(1)\). For every
+\(\varepsilon>0\), \(k\ge(1+\varepsilon)r+8+1/(3\varepsilon)\) suffices.
+The infimum of the coefficients \(\gamma\) for which a threshold
+\(\gamma r+C_\gamma\) suffices at every order is one.
+\end{theorem}
+\begin{theorem}[Exact small degrees]\label{th:exact}
+For each integer \(1\le r\le21\), every finite simple graph of maximum
+degree at most \(r\) and order \(n\ge1\) is equitably \(k\)-choosable for
+every \(k\ge r+1\).
+\end{theorem}
+Peng and Wu \cite[Theorem~1]{PW8} proved the exact bound at \(r=8\),
+and Wu and Peng \cite[Theorem~1]{WP10} proved it at \(r=9,10\).
+The new degrees in Theorem~\ref{th:exact} are \(11\le r\le21\).
+The same certificate covers the full interval \(1\le r\le21\).
+
+\begin{table}[htbp]\centering\small
+\caption{Sufficient integer values of \(k\). The first column of bounds uses
+the better applicable part of \cite[Theorem~4(a),(b)]{KK13}. The last three
+evaluate Theorem~\ref{th:all} separately. Theorem~\ref{th:exact} gives
+\(r+1\) in the first four rows.}\label{tab:threshold}
+\begin{tabular}{rrrrr}\toprule
+\(r\)&Kierstead--Kostochka&\(\ceil{19r/18}\)&\(1+\ceil{21r/20}\)&Radical\\\midrule
+7&8&8&9&16\\
+10&13&11&12&19\\
+18&22&19&20&28\\
+21&25&23&24&32\\
+31&37&33&34&43\\
+100&117&106&106&116\\
+400&467&423&421&428\\
+\(10^4\)&\(11\,667\)&\(10\,556\)&\(10\,501\)&\(10\,120\)\\
+\(10^6\)&\(1\,166\,667\)&\(1\,055\,556\)&\(1\,050\,001\)&\(1\,001\,159\)\\\bottomrule
+\end{tabular}
+\end{table}
+
+Two features of the forest account for the change in scale. A vertex that
+pays twice to a single neighbor has very few choices for passing on the
+second unit. In the high-reachability case a fractional combination of
+degree and class bounds cancels these transfers. In the complementary case
+the same restricted choices force a matching. Every vertex in a matched
+child must meet almost all the short classes on its list. Counting these
+edges at their short ends bounds how much charge the roots can receive.
+
+\begin{theorem}[A zero-surplus obstruction]\label{th:limit}
+At \((r,k,b,b',s)=(4031,4032,4000,18,3000)\) three paths of lengths
+\(13,13,3\) admit incidence rows on one independent transversal satisfying
+the scalar incidence and unit-charge bounds, the root bounds
+\eqref{eq:W}, \eqref{eq:U}, \eqref{eq:J}, the reciprocal bound
+\eqref{eq:Q}, and the adaptive bound \eqref{eq:D}. The unit-charge slack is
+\(42\,970\), and the adaptive slack is \(4823/9\) even when every path edge
+is declared dominated.
+\end{theorem}
+The construction in Section~\ref{sec:example} prescribes one transversal
+and scalar receiving capacities. Realizing simultaneous list incidences for
+all transversals is a further condition.
+
+Sections~\ref{sec:forest}--\ref{sec:analytic} give the analytic exchanges,
+the high-reachability closure and the estimates for unbounded degree.
+Sections~\ref{sec:inc}--\ref{sec:zero} specify two finite certificates.
+The first ranges over positive surpluses through fifteen. The second treats
+zero surplus through degree twenty-one. The appendix proves the two
+ordinary coloring and matching results used in the reductions.
+
+\section{The extremal coloring and its forest}\label{sec:forest}
+The accessible-class forest, solo exchanges, terminal charging and
+heavy/light \((2,1)\) discharging come from the 2013 paper of Kierstead
+and Kostochka \cite[Sections~2--4]{KK13}. We use Peng and Wu's
+deletable-payer and independent co-payer
+exchanges, their structural inequalities \eqref{eq:G}, and their
+reciprocal-degree bound \eqref{eq:Q} \cite{PWlinear}. Wu and Peng
+\cite{WP10} give the outgoing-witness and current-color formulations, the
+subtree degree cap, the Hall deletion count at zero surplus, the cover
+cancellation and its matching dual, and the seed omission for \(b-b'=1\).
+We also follow their double induction for ordinary equitable coloring in
+Appendix~\ref{app:prereq}.
+
+We identify a used name with its color class when writing a move
+\(X\to Y\). The notation in Table~\ref{tab:notation} applies to the extremal
+coloring. Write \(d_T(v)=|N(v)\cap T|\) for a vertex set \(T\), and
+\(\pos{x}=\max(0,x)\) for the positive part of a real number.
+\begin{table}[htbp]\centering\small
+\caption{Notation for the coloring, the forest and its counts.}\label{tab:notation}
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+Symbol&Meaning\\\midrule
+\(r,k,g,s,p\)&Degree bound, list size, surplus \(k-r-1\), capacity \(\ceil{n/k}\), unused capacity \(ks-n\).\\
+\(\Ac_0,\Ac,\Bc,\Bc'\)&Short, accessible, inaccessible, and forward-reachable classes. \(A,B,B'\) denote the last three vertex unions.\\
+\(a,b,b',\beta,\delta\)&\(b=|\Bc|\), \(b'=|\Bc'|\), \(a=k-b\), \(\beta=b+b'\), \(\delta=r-\beta\).\\
+\(c,t,q,u,z\)&Full accessible classes, nonterminal accessible classes, nonterminal roots, roots with a child, and \(z=a-c\).\\
+\(p_W,m(P),d_R\)&Fixed move witness in full class \(W\), size of the subtree at \(P\) in classes, number of full descendants of root \(R\).\\
+\(o_y,M,M'\)&Inaccessible names omitted by \(y\), summed over \(B\) and over \(B'\), respectively.\\
+\(J,x,D,h\)&Maximal independent set in \(G[B']\), \(x=|J|-s\), \(D=a-b'+g\), designated matching size \(h=D+1\) when \(\delta>0\).\\
+\(I_W,O_W\)&Counts entering and leaving a class in the specified transfer or incidence assignment.\\
+\(L_0,f_R,F,U\)&\(L_0=b'+g\), root fraction omitted, \(F=\sum_R f_R\), weighted number of short vertices \(U=\sum_R(1-f_R)|R|\).\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{lemma}[Small capacities]\label{lem:small}
+If \(k>r\) and \(s\le2\), then \(G\) is equitably \(k\)-choosable.
+\end{lemma}
+\begin{proof}
+At \(s=1\) choose distinct listed names greedily, since \(n\le k\).
+At \(s=2\), Theorem~\ref{app:hs} partitions the graph into \(k\) independent
+parts of size at most two, allowing empty parts. Whenever a two-vertex part
+has a common name, use it on the pair, delete that part, and strike the name
+from all remaining lists. With \(j\) parts left each list still contains at
+least \(j\) names. If \(j=0\) we are done. A nonempty set of at most \(j\)
+vertices sees at least \(j\) names. Any larger set contains both vertices of
+a remaining pair, whose disjoint lists supply at least \(2j\) names, enough
+for the whole remaining graph. Hall's principle (Lemma~\ref{app:hall})
+gives distinct names to the remaining vertices. This is the pair argument
+underlying \cite{ERT,KPW}.
+\end{proof}
+
+Fix \(r,k\), truncate longer lists to \(k\) if necessary, and suppose an
+assignment fails. Choose a counterexample with the fewest edges. An edgeless
+graph can always be colored greedily, since filling every listed name of an
+uncolored vertex would require \(ks\ge n\) colored vertices. Delete an
+edge, color equitably by minimality, and restore the edge. Its endpoints have
+the same name. Recolor one endpoint with a listed name absent from its
+neighborhood, possible since \(k>r\). The resulting proper coloring has a
+single excess class \(V^+\) of size \(s+1\), and all remaining classes have
+size at most \(s\), since otherwise we already have an equitable coloring.
+
+A nonempty class of size below \(s\) is \emph{short}, one of size \(s\)
+\emph{full}. On used names draw an arc \(X\to Y\), for \(X\ne Y\), if some
+\(v\in X\) lists \(Y\) and has no neighbor there. We call \(v\) a
+\emph{witness}. The classes reaching a short class, including the short
+classes themselves, form \(\Ac\). Put the remaining classes in \(\Bc\).
+Among all such proper colorings with one excess class, maximize first \(|\Ac_0|\), then \(|A|\). On any
+simple path to a vacancy move one original witness of each arc in reverse
+path order. Each target contains only original vertices at the time of
+arrival. Hence \(V^+\in\Bc\) and every class reachable from it lies in
+\(\Bc\). These classes form \(\Bc'\). Counting vertices gives
+\begin{equation}
+ |B|=bs+1,\qquad |B'|=b's+1,\qquad |A|=as-1-p,\quad 0\le p<k .
+ \tag{S}\label{eq:S}
+\end{equation}
+
+Choose a spanning forest \(\mathcal F\) of \(\Ac\) directed to the short roots,
+for example by decreasing distance to \(\Ac_0\). Fix a witness \(p_W\) in
+each full class for its move to its parent. Write \(\mathcal F[P]\) for \(P\) and its
+forest descendants, and \(m(P)=|\mathcal F[P]|\) in classes. For distinct
+accessible classes \(P,X\in\Ac\), say that \(P\) \emph{dominates} \(X\)
+if every directed path in the move digraph from \(X\) to a short class
+passes through \(P\). For \(P\in\Ac\) put
+\[
+ e(P)=\bigl|\{X\in\Ac\setminus\{P\}:P\text{ dominates }X\}\bigr|.
+\]
+An accessible class \(P\) is \emph{terminal} if \(e(P)=0\), and
+\emph{nonterminal} otherwise. A dominated forest edge is one whose parent
+dominates its child. Domination implies descent in the chosen forest.
+If \(P\) dominates \(X\), it dominates every class on the
+forest segment from \(X\) up to but excluding \(P\). An avoiding path from
+any intermediate class would extend the segment to an avoiding walk from \(X\).
+Domination is transitive by the same argument. Each nonterminal therefore
+has a genuinely dominated child and, by descent, dominates a terminal full
+class. A short class has its own path of length zero and cannot be dominated.
+
+\begin{lemma}[Deletions, lists and sizes]\label{lem:sizes}
+Every \(y\in B'\) is \emph{deletable}: \(G[B-y]\) can be colored from its
+actual lists in \(\Bc\) with \(s\) vertices of each name. With
+\(o_y=|\Bc\setminus L(y)|\) one has
+\begin{align}
+ |L(y)\cap\Ac|&=a+o_y,\qquad d_B(y)\le b-1-g-o_y &&(y\in B),\nonumber\\
+ d_{B'}(y)&\le b'-1-g &&(y\in B').\label{eq:degrees}
+\end{align}
+In particular \(1\le b'\le b<r\), \(a\ge2+g\). Put \(A'\) equal to the
+union of terminal accessible classes. Then
+\begin{gather}
+ q\le t\le c\le a-2,\qquad |A'|=(a-t)s+q-1-p,\label{eq:terminal}\\
+ cs+u(s-1)\le as-1-p,\qquad 3c+2u\le3a-1. \label{eq:roots}
+\end{gather}
+\end{lemma}
+\begin{proof}
+Removing \(y\in V^+\) balances \(B\). Otherwise remove \(y\) and shift
+along a path from \(V^+\) to its old class. The final arc still has its
+original witness. This also proves that all of \(B\) is deletable when
+\(B'=B\).
+
+No vertex in \(B\), or in an accessible class of size at least two, lists
+an unused name. Moving to that name would balance the excess, split a full
+class into two short ones, or split a short class of size at least two into
+two short ones. The latter two outcomes contradict the first maximization,
+using \(s\ge3\). A vertex of \(B\) meets every listed accessible class by
+inaccessibility. A vertex of \(B'\) meets every listed class outside
+\(\Bc'\) by forward reachability. Counting these distinct mandatory
+neighbors gives \eqref{eq:degrees}. From \(bs+1\le n\le ks\) we have
+\(a>0\). Counting \(A,B\) edges in both directions gives
+\(a(bs+1)\le r|A|<ras\), hence \(b<r\).
+
+A full accessible class cannot send a vertex to a short one of size at most
+\(s-2\), since the source would become short and the target would remain short.
+Every root with a child consequently has size \(s-1\), even when the child
+has an alternative path. There are at least two short classes. If \(c=0\),
+a payer in \(B\) lists at least \(a\ge2\) of them. If \(c>0\), some root has
+size \(s-1\). Were it the only short class, all used classes would have size
+at least two, and no unused name would be listed. With \(j\) used names one
+would have \(n=js\le ks\) by cancellation of the excess and deficiency.
+All lists would thus be the same \(k\) names, settled by
+Theorem~\ref{app:hs}.
+
+For \(c>0\), the root of size \(s-1\) and another short class give
+\(cs+s\le |A|<as\), whence \(c\le a-2\). This also holds at \(c=0\).
+The \(t\) nonterminals have distinct dominated children. Subtracting the
+\(t-q\) nonterminal full classes and \(q\) roots of size \(s-1\) from
+\eqref{eq:S} gives \eqref{eq:terminal}. The first inequality in
+\eqref{eq:roots} counts the fulls and all roots with children. If \(c+u>a\),
+use \((c+u-a)s\le u-1-p\) and \(s\ge3\). If \(c+u\le a\) and \(u>0\),
+then \(3c+2u\le3a-u\). At \(u=0\) use \(c\le a-2\). These bounds also
+hold with \(q\) in place of \(u\), including \(q=0\).
+\end{proof}
+
+\subsection{Solo exchanges}
+An edge \(zy\), with \(z\in Z\in\Ac\) and \(y\in B\), is \emph{solo} if
+\(Z\in L(y)\) and \(N(y)\cap Z=\{z\}\). We call \(y\) the payer and \(z\)
+the recipient. A recipient of a deletable payer lists no unused name,
+even in a singleton class. Otherwise balance \(B-y\), give \(z\) that unused name,
+and put \(y\) in its place. All class sizes would be within capacity.
+
+The solo exchanges of \cite[Lemmas~9 and~13]{KK13} take their
+deletable-payer and independent co-payer form in
+\cite[Lemmas~3.1 and~3.5]{PWlinear}. We use the formulation of
+\cite[Lemmas~A and~B]{WP10}. The first keeps track of the outgoing
+witness, the second of the co-payer's current color.
+
+\begin{lemma}[Solo exchanges]\label{lem:solo}
+Suppose \(zy\) is solo, \(z\in Z\in\Ac\), and \(y\) is deletable.
+If \(z\) can move to another accessible class \(X\), then \(Z\) dominates
+\(X\). The child \(W\) entering \(Z\) on the forest path from \(X\) is
+dominated by \(Z\), and \(y\) meets every witness of \(W\to Z\).
+In particular \(p_W\) has no deletable solo payer for any full class \(W\).
+If \(y\in B'\) and a second solo payer of \(z\) in \(B\) misses \(y\),
+there is also a dominated child \(W\) of \(Z\) for which \(y\) meets
+every witness of \(W\to Z\).
+\end{lemma}
+\begin{proof}
+Balance \(B-y\), put \(y\) in place of \(z\), and hold \(z\) aside.
+Accessible classes keep their sizes. A path from \(X\) to a short class
+avoiding \(Z\) survives, so shifting on it and inserting \(z\) in \(X\)
+would finish. Thus \(Z\) dominates \(X\) and the indicated child.
+If \(Z\) has an outgoing edge on this forest path, its witness cannot
+be \(z\), since we could shift on the suffix after \(Z\) and insert \(z\) there
+directly. If any witness entering \(Z\) missed \(y\), the entering edge
+would also survive. This would restore the whole path and allow the
+insertion in \(X\). This includes the case in which \(Z\) itself is the
+short endpoint. Applied to the forest move of a full-class witness, the
+first assertion rules out a deletable solo payer, since the suffix from its
+parent avoids its own class.
+
+For the second assertion write \(y_0\) for the other payer. Suppose each
+dominated child entering \(Z\) has a witness missing \(y\). Each old
+accessible class then still reaches a short class. Use an avoiding path
+where one exists, the forest path for a dominated class, and the forest
+suffix for \(Z\). The preceding outgoing-witness argument applies on each
+suffix. As \(k>r\), \(z\) has a listed name free in the current coloring.
+An unused or accessible free name finishes the coloring, using a path shift
+if needed. Otherwise insert \(z\) in its free, now full, inaccessible class.
+This produces one excess and preserves the short classes. The current
+class of \(y_0\) now has an arc to \(Z\), because its only old neighbor in
+\(Z\) was \(z\) and \(y_0\) misses \(y\). All previous accessible classes
+retain their old total size and are still accessible. This contradicts
+the second maximization, regardless of the name \(y_0\) received when
+\(B-y\) was balanced.
+\end{proof}
+
+For \(y\in B'\), let \(S_y\) be its set of solo recipients and \(T_y\)
+the accessible classes it meets without a solo incidence. A child \(W\)
+is \emph{marked for \(y\)} if its parent dominates it and \(yp_W\) is an
+edge. Then \(W\in T_y\), since its witness has no deletable solo payer.
+A solo recipient of \(y\) is \emph{good for \(y\)} if its class is the
+parent of no child marked for \(y\). By Lemma~\ref{lem:solo} this recipient
+meets all its other listed accessible classes, has \(d_B\le b-g\), and
+\(y\) meets all its other solo payers. Its number of forward solo payers
+is at most \(1+d_{B'}(y)\le b'-g\). Every forward solo in a terminal
+class is good.
+
+\begin{lemma}[Independent payers]\label{lem:independent}
+Let \(d_y=d_{B'}(y)\) and let \(J\) be any maximal independent set in
+\(G[B']\). With \(x=|J|-s\) and \(D=a-b'+g\),
+\begin{align}
+ |T_y|&\le b'-1-g-d_y,\qquad |S_y|\ge a+o_y-|T_y|,\label{eq:solo}\\
+ x&\ge1,\qquad
+ \sum_{y\in J}|S_y|\ge D|J|+b's+1+\sum_{y\in J}o_y,\nonumber\\
+ \sum_{y\in J}|T_y|&\le(b'-g)x-gs-1.\label{eq:Jsolo}
+\end{align}
+The structural inequalities of \cite[Proposition~3.10]{PWlinear} are
+\begin{equation}
+ b'>a-t+g,\qquad 2b'\ge a+2g+1. \tag{G}\label{eq:G}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each class in \(T_y\) costs at least one edge beyond the compulsory
+\(k-b'\) hits outside \(\Bc'\), being either unlisted or hit at least twice.
+This gives \eqref{eq:solo}. The closed neighborhoods of \(J\) cover \(B'\),
+so \(\sum_J(1+d_y)\ge b's+1\). By \eqref{eq:degrees} each term is at most
+\(b'-g\), yielding \(|J|>s\). Summation gives \eqref{eq:Jsolo}.
+
+At most \(t|J|\) solo hits land in nonterminal classes. If
+\(b'\le a-t+g\), at least \((a-t+g)s+1\) terminal hits remain. Each
+terminal recipient can be hit by only one member of \(J\), by the
+co-payer exchange. The \(q\) nonterminal root subtrees each contain a
+distinct terminal full witness receiving none. Thus at most
+\(|A'|-q=(a-t)s-1-p\) terminal hits are possible. The calculation applies
+also at \(q=0\). For the second inequality, at most \(|T_y|\) recipients
+per payer fail to be good, since distinct such classes need different
+marked children. After subtracting these, the number of good incidences is
+at least \((a-2b'+2g)|J|+2b's+2\). If \(2b'\le a+2g\) this exceeds
+\(|A|\). A recipient good for one member of \(J\) admits no second member,
+giving the contradiction.
+\end{proof}
+
+\begin{lemma}[Degree under domination]\label{lem:degree}
+Let \(P\in\Ac\). Every vertex in an accessible class dominated by
+\(P\), and every recipient in \(P\) with a deletable solo
+payer, has
+\[
+ d_B\le b-g+e(P)\le r-a+m(P).
+\]
+\end{lemma}
+\begin{proof}
+Such a vertex lists at least \(a\) accessible names, by the unused-name
+argument. For a member of a dominated class a move to an accessible
+class outside \(\{P\}\) and its domination set would continue on a path
+avoiding \(P\). For a solo
+recipient in \(P\) use the first exchange of Lemma~\ref{lem:solo}.
+At least \(a-1-e(P)\) listed accessible classes therefore require a
+neighbor. This gives the first bound since \(r=a+b-g-1\).
+Using \(e(P)\le m(P)-1\) recovers the subtree degree cap of
+\cite[Lemma~2.2]{WP10}.
+\end{proof}
+
+\section{Mixed payments and high reachability}\label{sec:high}
+A forward payer can be deleted and the inaccessible side rebalanced.
+For \(2b\ge r\) we use terminal charging \cite{KK13} to rule out
+universal deletability at every surplus \(g\ge0\). A Hall count then
+forces \(M\ge b\). If \(b+b'\ge r\), mixed payments cancel on every tree
+except possibly one large tree. Its remaining allowance forces \(M<b\),
+which closes the whole regime for all \(r\ge1\), \(g\ge0\), and \(s\ge3\).
+
+\begin{proposition}[Universal deletion]\label{prop:universal}
+If \(2b\ge r\), an extremal counterexample cannot have every vertex of
+\(B\) deletable. In particular, when \(2b\ge r\) it has \(M\ge b\), where
+\(M=\sum_{y\in B}o_y\).
+\end{proposition}
+\begin{proof}
+Assume all deletions are available. Fix a set of charged accessible
+classes. Each payer gives two units to each listed charged class, divided
+equally among its neighbors there. A terminal recipient with a solo payer
+meets its other listed accessible classes by Lemma~\ref{lem:solo}, so
+receives at most \(2(b-g)\). Without a solo it receives at most \(r\).
+Thus \(2b\) per vertex is a valid terminal allowance. Charging only terminal
+classes demands at least \(2(a-t)(bs+1)\), since a list omits at most \(t\)
+of its compulsory \(a\) hits when nonterminal classes are removed.
+If \(q\le1\), their allowance \(2b((a-t)s+q-1-p)\) is smaller, as
+\(a-t\ge2\). Hence \(q\ge2\).
+
+With all classes charged the payment minus the allowance \(2b|A|\) is
+\(2a+2b(1+p)+2M\). Omitting a full class removes at most \(2(bs+1)\) of
+demand and exactly \(2bs\) of allowance, a net cost at most two.
+Omitting a short nonterminal root costs at most \(2b+2\), since its size
+is \(s-1\). We bound the sum of these costs and of any excess at retained
+vertices, subtracting certified savings.
+
+Consider a tree rooted at a nonterminal short \(R\). Let \(m=m(R)\),
+let \(t_R\) count its nonterminals, and let \(j\ge1\) count its children
+that \(R\) genuinely dominates. From each of these branches choose a
+terminal full class, the child itself if terminal, otherwise a terminal
+descendant dominated by the child. The chosen classes are distinct and
+\(t_R\le m-j\). Their witnesses receive at most their \(B\)-degrees.
+Put \(C=b-g-1+m\) and \(S=2b-C=b+g+1-m\).
+Lemma~\ref{lem:degree} gives a saving at least \(S\) at each witness,
+and \(S+1\) if its branch starts at a nonterminal child, whose subtree
+has size at most \(m-1\). Since \(2b\ge r\) gives \(b\ge a-1-g\),
+we have \(m\le c+1\le a-1\le b+g\), so \(S\ge1\).
+
+Omit all full nonterminals. Omitting \(R\) gives total tree cost at most
+\(A_R=2b+2t_R-jS\). If \(R\) is retained, a vertex receiving more than
+\(2b\) has \(d_B>b\), a solo payer (otherwise its charge is at most
+\(r\)), and a free other listed accessible name because \(d_A<a-1\).
+Every solo payer there must meet a fixed witness of one of the \(j\)
+dominated children. The solo-payer sets of different recipients in \(R\)
+are disjoint. Their total size is at most \(jC\) by the degree caps at
+the witnesses. Each recipient has degree into \(B\) at most \(C\) and
+receives at most its degree plus its number of solo payers. With \(i\ge1\)
+overcharged recipients their excess thus totals at most \(jC-iS\).
+After the \(j\) terminal savings the cost is at most
+\[
+ B_R=2(t_R-1)+j(2C-2b)-S .
+\]
+When \(i=0\) use the direct bound \(2(t_R-1)-jS\).
+
+For \(j\ge2\), substitution into \(A_R\) gives at most
+\((2-j)(b+g-m)+4m-3j-2g\le4m-6-2g\).
+For \(j=1,\ i\ge1\), the average of \(A_R,B_R\) is at most
+\(4m-5-2g\), using \(t_R\le m-1\). For \(j=1,\ i=0\) the direct cost is
+at most \(3m-5-b-g\le4m-5-2g\), since \(b\ge b'>g\).
+No saving is required from an undominated child.
+
+Let \(c_0\) be the number of full classes outside these \(q\) trees.
+There we may omit full nonterminals at cost at most \(2c_0\) and retain
+the terminals. Using \(\sum m=q+c-c_0\), the total cost is at most
+\(4c-q-2gq-2c_0\). The initial excess is strictly greater: even
+\(2a+2b-(4c-q-2gq)\ge6-2g+q+2gq>0\), since \(c\le a-2\) and \(q\ge2\).
+This contradicts the charge accounting.
+
+For the Hall step we extend the \(g=0\) deletion count of
+\cite[Lemma~3.2]{WP10}. If \(M\le b-1\), fix any \(y\in B\). By \eqref{eq:degrees},
+\(G[B-y]\) has maximum degree below \(b\) and order \(bs\).
+Theorem~\ref{app:hs} partitions it into \(b\) independent sets of size \(s\).
+Assign names to parts, forbidding a part--name pair if some vertex omits
+the name. There are at most \(M\) forbidden pairs. A failure of Hall's
+condition on \(j\) parts would forbid at least \(j(b-j+1)\ge b\) pairs.
+A matching balances the graph in its own lists, making every vertex
+deletable. This proves the last assertion.
+\end{proof}
+
+\subsection{The two degree bounds in a full class}
+Use the \((2,1)\) discharging of Kierstead and Kostochka \cite{KK13}.
+Pay weight two from each \(y\in B'\) and weight one from each
+\(y\in B\setminus B'\) to every listed accessible class, splitting the
+weight equally there. Call these payers heavy and light, respectively.
+Write \(\chrg(Z)\) for total payment to \(Z\). Since
+\(|B|+|B'|=\beta s+2\), the raw payment to any one class is at most
+\(\beta s+2\). With \(M'=\sum_{B'}o_y\), the total excess is exactly
+\begin{equation}
+ \sum_{Z\in\Ac}\bigl(\chrg(Z)-\beta|Z|\bigr)
+ =2a+\beta(1+p)+M+M'.\tag{M}\label{eq:M}
+\end{equation}
+A recipient is called \emph{good} in this charge if it is good for at
+least one heavy solo payer. Its charge is at most \(d_B\) plus its heavy
+solo count, hence at most \(\beta-2g\). At every other recipient assign
+one unit for each heavy solo to a marked child for that payer. Such a
+child exists by the definition of goodness. Write \(O_Z\) for the outgoing
+units and \(I_W\) for the units sent into \(W\). The units are counted
+for cancellation between classes. Each incoming payer meets \(p_W\) and
+is nonsolo in \(W\). Outgoing payers are distinct within a class and
+solo there at nongood vertices. At most \(b's+1-I_W-O_W\) heavy solos
+are left at its good vertices.
+
+\begin{lemma}[Full-class mixtures]\label{lem:mix}
+Put \(L_0=b'+g\), \(E_W=\chrg(W)-\beta s\). If the parent \(P\) dominates
+\(W\) and \(d\ge m(P)-1\), let \(\ell\) count nongood vertices in \(W\).
+Then \(1\le\ell\le s\), \(E_W\le2\), and
+\begin{align}
+ E_W-O_W&\le-2gs-(b'-g-d)\ell,\nonumber\\
+ E_W-O_W&\le-(L_0-d)\ell,\qquad
+ E_W\le1-gs+d\ell-I_W. \tag{C}\label{eq:C}
+\end{align}
+The bound \(E_W\le2\) holds for every full class.
+\end{lemma}
+\begin{proof}
+At a nongood vertex subtraction of the outgoing units leaves at most
+\(d_B\le b-g+d\), by Lemma~\ref{lem:degree}. At good vertices it leaves
+at most \(\beta-2g\). Summing these two bounds gives the first inequality,
+and allowing \(\beta\) at the good vertices gives the second. Alternatively
+the \(B\)-degree is at most \(b-g\) at good vertices. The raw payment is at
+most the sum of all these degree bounds plus at most \(b's+1-I_W\)
+heavy solos. This gives the last inequality. The fixed witness \(p_W\)
+has no heavy solo, proving \(\ell\ge1\).
+\end{proof}
+For \(0\le\alpha\le1\), combining the first and last bounds yields
+\begin{equation}
+ E_W\le1-\alpha-(1+\alpha)gs+
+ (d-\alpha(b'-g))\ell-(1-\alpha)I_W+\alpha O_W .
+ \tag{C'}\label{eq:Cstrong}
+\end{equation}
+Combining the second and last gives the same transfer terms, with constant
+\(1-\alpha-(1-\alpha)gs\) and coefficient \(d-\alpha L_0\) of \(\ell\).
+A negative coefficient can be evaluated at one. Positive incoming flow
+certifies domination. When \(I_W=0\) and domination is unknown, only the
+raw cap is needed.
+
+\begin{proof}[Proof of Theorem~\ref{th:high}]
+Suppose \(\beta\ge r\). Then \(a-2\le L_0-1\), so the total \(c\) of full
+classes is less than \(L_0\). For a root tree with \(d>0\) full classes
+set \(\rho=d/L_0\). Every full class satisfies
+\[
+ E_W\le 2-(1-\rho)I_W+\rho O_W.
+\]
+For \(I_W=0\) use \(E_W\le2\). Otherwise its parent dominates it and
+\(m(P)-1\le d\), so the weaker mixture with \(\alpha=\rho\) cancels the
+coefficient of \(\ell\). At a nonisolated root the excess is at most
+\(\min(O_R,\beta+2)\): residual charge is at most \(\beta\) per vertex
+since \(r\le\beta\), while the class cap is \(\beta s+2\) on \(s-1\)
+vertices. An isolated root is terminal and respects its baseline.
+
+If \(2d\le L_0\), internal transfers have net coefficient
+\(2\rho-1\le0\). The root transfers have net cost at most
+\(\min(O_R,\beta+2)-(1-\rho)O_R\le\rho(\beta+2)\).
+The tree therefore costs at most \(2d+(\beta+2)d/L_0\).
+If every tree is of this kind the total is at most
+\(2c+(\beta+2)c/L_0<2a+\beta\), contradicting \eqref{eq:M}.
+Otherwise precisely one tree has \(2d>L_0\). Use the raw caps there and
+the preceding estimate elsewhere. All other trees together have fewer
+than \(L_0/2\) full classes. Total excess is strictly less than
+\(2c+\beta+2+(\beta+2)/2\le2a+\beta+b-1\), because \(c\le a-2\)
+and \(\beta\le2b\). Comparison with \eqref{eq:M} gives \(M\le b-1\).
+Since \(2b\ge r\), Proposition~\ref{prop:universal} gives the contradiction.
+\end{proof}
+
+
+\section{Matched children and the reverse count}\label{sec:reverse}
+For the rest of the argument \(\delta=r-b-b'\ge1\). Then
+\(a=b'+g+\delta+1\), \(D=\delta+2g+1\), and \(h=D+1\).
+Wu and Peng \cite[Lemma~4.2]{WP10} give the cover cancellation for
+repeated solo hits and its matching dual. We apply it to the positive
+support of the assignments. Each matched edge then certifies domination,
+so every vertex of its child must meet the listed short classes other than
+its parent. Counting these edges at their short ends gives the reverse
+inequality \eqref{eq:R} in Lemma~\ref{lem:reverse}.
+
+\begin{proposition}[A matching of dominated children]\label{prop:match}
+For every maximal independent \(J\subseteq B'\) there are \(h\) disjoint
+parent--child edges whose parents genuinely dominate their children. Each
+edge can be chosen to carry an assignment from \(J\).
+\end{proposition}
+\begin{proof}
+In \(Z\), let \(\kappa_Z=|Z|-\mathbf1_{\{Z\ {\rm full}\}}\) be the
+number of places available for distinct \(J\)-solo recipients. Subtract
+\(\kappa_Z\) from the total number of such hits, counting repetitions,
+and call the difference \(n_Z\). By \eqref{eq:Jsolo} and
+\(\sum\kappa_Z=as-1-p-c\),
+\begin{equation}
+ N=\sum_Z n_Z\ge Dx+gs+c+2+p+\sum_{y\in J}o_y .
+ \tag{N}\label{eq:N}
+\end{equation}
+At a multiply hit vertex assign \emph{every} incident \(J\)-solo to a
+marked child, using the second exchange and independence. Denote these
+assignment counts by \(I_Z,O_Z\) within this proof. An isolated root is
+terminal, contributes at most zero, and can be discarded. Elsewhere
+\(\kappa_Z=s-1\). Incoming payers cannot be solo in \(Z\), so
+\(n_Z\le x+1-I_Z\). Also \(n_Z\le O_Z\), since the remaining single
+hits use distinct places. On a vertex cover of the positive assignment
+edges apply the first bound, elsewhere the second. Every outgoing count
+off the cover enters it, so \(N\le\tau(x+1)\) for the minimum cover
+size \(\tau\).
+
+In a forest \(\tau\) equals the maximum matching size. Indeed some maximum
+matching contains a given leaf edge (match its parent to the leaf if
+necessary), and some minimum cover contains the parent and omits the leaf
+(exchange the leaf for the parent if necessary). Removing the two endpoints
+lowers both numbers by one, giving induction after deletion of isolated
+vertices. Now \(c\ge t>D\) by \eqref{eq:G}, so \eqref{eq:N} is strictly
+greater than \(D(x+1)\). Thus \(\tau\ge D+1\). The positive edges are
+all genuinely dominated by construction.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,
+ cl/.style={circle,draw,fill=white,inner sep=1.4pt,minimum size=5.5mm},
+ rt/.style={rectangle,draw,rounded corners=1pt,fill=white,inner sep=3pt},
+ mt/.style={->,pine,line width=1.4pt},hit/.style={clay,line width=.9pt}]
+\node[rt] (r) at (0,2.2) {$R$}; \node[rt] (t) at (3.4,2.2) {$R'$};
+\node[cl] (w) at (-.25,1.1) {$W$}; \node[cl] (y) at (1.65,1.1) {$Y$};
+\node[cl] (v) at (3.4,1.1) {$T$}; \node[cl] (x) at (-.25,0) {$X$};
+\draw[mt] (w)--(r); \draw[mt] (v)--(t); \draw[->] (x)--(w);
+\draw[->] (y)--(r); \draw[->,dashed] (y)--(t);
+\node at (1.55,-.58) {Moves between classes};
+\draw[gray!50] (4.75,-.7)--(4.75,2.65);
+\node[rt] (p) at (5.83,2.2) {$R$};
+\node[rt] (r1) at (7.72,2.2) {$R_1$}; \node[rt] (r2) at (9.55,2.2) {$R_2$};
+\node[cl] (pt) at (7.72,.12) {$v$};
+\draw[hit,densely dotted] (pt)--(p) node[midway,left,font=\scriptsize] {possible miss};
+\draw[hit] (pt)--(r1); \draw[hit] (pt)--(r2);
+\node at (7.72,-.58) {Neighbors of \(v\in W\)};
+\end{tikzpicture}
+\caption{Left, heavy arrows are disjoint matched moves. With the indicated
+arcs, \(R\) dominates \(W\) and \(X\), while \(Y\) can avoid \(R\).
+Right, for a vertex of \(W\), each listed short class other than \(R\)
+must contain a neighbor. A missing neighbor there would give an arc
+avoiding \(R\). The lines on the right denote graph incidences.}
+\label{fig:forest}
+\end{figure}
+
+\subsection{Capacity at the short ends}
+Counting outgoing payments alone can leave an entire forest of pairs.
+For example the numerical choice \((r,g,b,b',c)=(400,43,177,177,134)\)
+has one full class per root and omitted weight \(134/220\) in the count
+below. It cannot satisfy the short-side degree count, which forces that
+weight above one for positive surplus. Figure~\ref{fig:forest} shows the
+extra edge requirement responsible for this discrepancy.
+
+Fix \(h\) edges from Proposition~\ref{prop:match} and let \(H\) be the
+union of their full child classes. Return to the mixed payments of
+Section~\ref{sec:high}, whose transfers can be chosen independently of
+the assignments used to find \(H\). At a short root \(R\) write
+\(e_R=\chrg(R)-\beta|R|-O_R\). Give \(R\) weight \(w_R=1-f_R\in[0,1]\),
+with \(w_R=1\) at isolated roots, and put
+\[
+ F=\sum_R f_R,\qquad U=\sum_R w_R|R|=zs-1-p-(s-1)F .
+\]
+Indeed the total size of the short classes is \(zs-1-p\), and every root
+with a child has size \(s-1\). Let \(H_r(w)\) be the sum of \(w_R\) over
+short parents of the chosen edges.
+
+\begin{lemma}[Reverse count at the roots]\label{lem:reverse}
+For these weights and this matching,
+\begin{equation}
+ \sum_R w_R e_R\le -2gU+h(F-1-p)+sH_r(w).
+ \tag{R}\label{eq:R}
+\end{equation}
+Moreover \(H_r(w)\le\min\{U/(s-1),u-F,h\}\).
+\end{lemma}
+\begin{proof}
+A good recipient \(v\) in a short class meets at least \(a-h-1\) listed
+accessible classes other than its own outside \(H\).
+Thus \(d_B(v)+d_H(v)\le b-g+h\). Adding at most \(b'-g\) heavy solos
+gives residual excess at most \(h-2g-d_H(v)\).
+At a nongood recipient the residual charge is at most \(r-d_H(v)\),
+giving the same conclusion since \(h\ge\delta+2g\).
+
+Every vertex of \(H\) lists at least \(a\) accessible names and hence at
+least \(z=a-c\) short ones of total weight at least \(z-F\).
+If its parent is full it meets all these short names. If the parent is
+short, an arc to another short name would avoid the dominator, so only
+the parent can be missed. Thus
+\[
+ \sum_R w_R\sum_{v\in R} d_H(v)\ge hs(z-F)-sH_r(w).
+\]
+Subtract this from \((h-2g)U\), using \(U-s(z-F)=F-1-p\), to obtain
+\eqref{eq:R}. Distinct matched short parents each have size \(s-1\)
+and each occurs only once. This gives both weight bounds and the
+cardinality bound.
+\end{proof}
+
+\begin{proposition}[Three root inequalities]\label{prop:roots}
+For a root with \(d_R=m(R)-1\) full descendants choose
+\(f_R=d_R/L_0\) if \(2d_R\le L_0\), and \(f_R=1\) otherwise.
+Let \(S\ge0\) denote any savings established against the full-class
+allowances in the proof. Write \(U_R^J\) for the number of vertices of
+\(R\) without a solo payer in \(J\). Then
+\begin{align}
+ 2z+(\beta+h)(1+p)+M+M'+2gU+S
+ &\le(\beta+h+2)F+sH_r(w),\tag{W}\label{eq:W}\\
+ 2z+(\beta+h)(1+p)+M+M'+2g(zs-1-p)+S
+ &\le (b's+1)F+s\min(h,u),\tag{U}\label{eq:U}\\
+ 2z+\beta(1+p)+M+M'+S
+ &\le(\beta+2)F+\delta\sum_R w_R U_R^J .\tag{J}\label{eq:J}
+\end{align}
+\end{proposition}
+\begin{proof}
+In a tree with \(2d_R\le L_0\) give each full class allowance
+\(2-(1-f_R)I_W+f_RO_W\). For a genuinely dominated child, the weaker
+mixture following \eqref{eq:Cstrong} proves an additional saving
+\[
+ 1+f_R+(1-f_R)gs.
+\]
+At an unconfirmed child \(I_W=0\) suffices for the raw allowance, and
+\(I_W>0\) certifies domination. Internal transfer coefficients sum to
+\(2f_R-1\le0\). In a larger tree allow two per full class. Raw savings
+or savings on downward-closed subtrees can be used there if all transfer
+coefficients at their boundary are covered. In both cases the combined
+full cost is at most \(2c-S-\sum_R(1-f_R)O_R\).
+
+At a nonisolated root the excess is at most both \(\beta+2\) and
+\(e_R+O_R\). Take these with weights \(f_R,1-f_R\). The outgoing terms
+cancel against the full cost. At isolated roots \(O_R=f_R=0\). Combining
+with \eqref{eq:M} and \eqref{eq:R} gives \eqref{eq:W}. Alternatively use
+\(e_R+O_R\) at every root. The uncancelled \(f_RO_R\) is at most
+\(f_R(b's+1)\), because a payer is solo at most once per class. Apply
+\eqref{eq:R} with all weights one to get \eqref{eq:U}.
+
+A short vertex without a heavy solo costs at most \(\delta\) above
+baseline. A good recipient costs at most its baseline. In a retained
+nontrivial tree a nongood heavy solo recipient in the root has residual
+at most its degree bound \(b-g+d_R\le\beta\) by
+Lemma~\ref{lem:degree}. An isolated root is terminal. Consequently only
+a place counted by \(U_R^J\) can have positive residual excess at a
+positive-weight root. This proves \eqref{eq:J}.
+\end{proof}
+
+\section{The square-root estimate}\label{sec:analytic}
+Two savings determine the rate. The degree bound in terms of \(e(P)\)
+controls the last \(\floor{g/4}\) full nonterminals when there are few
+short classes. The matching count \eqref{eq:A} forces additional savings
+when many matched parents have small subtrees. Together with the finite
+ranges below, these estimates give both the square-root surplus and the
+affine thresholds \(19r/18\) and \(21r/20+1\).
+
+The first effect of the reverse count is to force substantial omitted
+weight. From \eqref{eq:G}, \(F\le2c/L_0<4\). Put
+\(U_0=zs-1-(s-1)F=U+p\) and \(B_0=\beta+h+2=r+2g+4\).
+For \(g\ge1\), \(sH_r(w)\le sU/(s-1)\le3U/2\). Moving this term to the
+left in \eqref{eq:W} and dropping \(M,M'\) and the nonnegative coefficient
+of \(p\) gives
+\begin{equation}
+ (2g-3/2)U_0+S\le B_0(F-1)-2(z-1)<3B_0 .
+ \tag{T}\label{eq:T}
+\end{equation}
+In particular \(F>1\), since \(z\ge2\). This excludes the all-pairs
+choice above. At \(s=3\) even one of its dominated leaves saves
+\(2g(s-1)+b'+g-1=391\) against the vertex baseline. Its witness cannot
+receive a heavy solo, and the other two vertices save at least \(2g\) each.
+
+\begin{lemma}[The last full nonterminals]\label{lem:tail}
+For \(g\ge12\), write \(j=\floor{g/4}\). The left side of \eqref{eq:T}
+can be taken at least \(jgs/2\), hence at least \(g(g-3)s/8\).
+\end{lemma}
+\begin{proof}
+When the short classes are numerous, their combined capacity already
+provides a quadratic saving in \eqref{eq:T}. When they are few, a count
+that uses just the short vertices loses that saving. In this case the
+last nonterminal classes have too few nonterminal descendants to absorb
+all the required transfers.
+
+If \(z\ge4+g/8\), then \(U_0\ge(z-4)s+3\). Since \(2g-3/2\ge g\)
+and \(j\le g/4\), this suffices. Otherwise
+\[
+ q\le u\le (zs-1)/(s-1)<6+3g/16,\qquad q+j\le g.
+\]
+For the last inequality \(6+7g/16\le g\) at \(g\ge12\).
+There are \(t-q\ge h-q\ge j\) full nonterminals, by \eqref{eq:G}.
+Order them with ancestors first and take the last \(j\).
+For any such \(P\), at least \(t-q-j\) earlier full nonterminals and
+\(P\) itself lie outside its genuine domination set. Thus
+\[
+ e(P)\le c-(t-q-j)-1
+ \le b'-g-4+q+j\le b'.
+\]
+Here \(c\le a-2\) and \(t\ge D+1\). Only classes actually dominated by
+\(P\) use the resulting degree cap.
+
+If the union of these domination sets contains at least \(j\) terminal
+classes, select \(j\) of them. In such a class each heavy solo is good,
+so its recipient has raw charge at most \(\beta-2g\). Any other vertex
+has raw charge at most \(b-g+e(P)\le\beta-g\).
+In a large tree this gives a raw saving of at least \(gs/2\). In a small
+tree the same applies when \(I_W=0\), since a terminal sends no transfers.
+When \(I_W>0\), the saving \(1+f_R+(1-f_R)gs\) includes at least \(gs/2\)
+and preserves the transfer coefficients.
+
+Otherwise each of the \(j\) parents dominates at most \(j-1\) terminals
+and at most \(j-1\) nonterminals, all later in the order. Choose one
+genuinely dominated child for each parent. The children are distinct.
+Their vertices have \(d_B\le b-g+2j-2\) and each class receives at most
+\(b's+1\) heavy solo units. Therefore its raw excess is at most
+\(1-(g-2j+2)s\). This saves at least \(gs/2\) against the allowance two
+in a large tree, because \(2j\le g/2\). In small trees use the original
+dominated-child saving. Summing gives \(S\ge jgs/2\) and
+\(j\ge(g-3)/4\).
+\end{proof}
+
+\begin{lemma}[Sizes of matched parents]\label{lem:parent}
+Fix an integer \(d_0\ge0\). Call a matched edge large if its parent has
+more than \(d_0\) strict descendants. Let \(k_r,k_f\) count large edges
+with short and full parents, \(K\) the trees with more than \(d_0\) fulls,
+and \(C_0\) the full classes in the other trees. Then
+\begin{equation}
+ k_r\le K,\qquad k_f\le c-h,\qquad
+ 2k_f+k_r+Kd_0+C_0\le c .\tag{A}\label{eq:A}
+\end{equation}
+There are at most \(2(c-h)\) full vertices of the forest outside the
+matched root edges. If \(k_r>0\), \(k_r d_0\le2(c-h)\). If \(k_r=0\)
+and \(k_f>0\), at least \(d_0\) full vertices lie outside those edges.
+\end{lemma}
+\begin{proof}
+Each matched edge uses a full child, and a full-parent edge uses a second
+full class. Each root can be matched once. In each of the \(K\) trees take
+a deepest vertex with more than \(d_0\) strict descendants. At most one
+of these descendants is an endpoint of a large edge, since its parent would
+have to be the chosen vertex. This also covers a chosen vertex unmatched
+or matched to its own parent. Hence at least \(d_0\) further full vertices
+per such tree, and all \(C_0\) in the remaining trees, miss the large
+edges. Counting their \(2k_f+k_r\) full endpoints proves \eqref{eq:A}.
+
+If \(h_f\) is the total number of full-parent matches, the number of fulls
+outside root matches is \(c-h+h_f\le2(c-h)\). Each tree with a large
+root match supplies at least \(d_0\) such fulls. With only large full-parent
+matches, a deepest large vertex has at most one descendant on a root
+match if it is a root, and none if it is full. This proves the last bounds,
+also for \(d_0=0\).
+\end{proof}
+
+\begin{lemma}[Savings on small matched parents]\label{lem:smallparents}
+Take \(d_0=\floor{L_0/2}\) and \(P=h-k_r-k_f\). Each of these \(P\)
+matched children can save \(1+gs/2\) simultaneously. If \(F-1\ge1/2\)
+then \(P\ge g(F-1)\). Under \(r\le20(g+1)\) the last conclusion holds
+already for \(F-1\ge1/6\).
+\end{lemma}
+\begin{proof}
+In a small tree use Proposition~\ref{prop:roots}. In a large tree take
+the union of all subtrees rooted at these matched children. Use the weaker
+mixture with \(\alpha=1/2\) inside the union. The entering parent and
+every internal parent have at most \(d_0\) strict descendants whenever
+their edge needs the mixture. At dominated children this saves at least
+\(1+gs/2\). At an unconfirmed edge the raw cap suffices if \(I_W=0\).
+Internal transfers cancel, and a boundary incoming coefficient is
+nonpositive since its exterior full parent uses a raw cap. A large root
+has no such matched child. The union is downward closed, so there is no
+outgoing boundary fee.
+
+By \eqref{eq:G}, \(b'\ge3g+\delta+2\), whence \(L_0\ge4g+\delta+2\)
+and \(d_0-1\ge2g\). Also \(c\le L_0+\delta-1\).
+When \(K=0\), \(P=h\) and \(F=c/L_0\le1+(\delta-1)/L_0\),
+which gives the assertion. For \(K\ge1\), subtract
+\(2(k_r+k_f)\le c-C_0-K(d_0-1)\) from \(2h\). We obtain
+\begin{equation}
+ 2P\ge C_0+\delta+4g+5-L_0+K(d_0-1).
+ \tag{P}\label{eq:P}
+\end{equation}
+At \(K=2\) the part independent of \(C_0\) is
+\(\delta+4g+3-(L_0\bmod2)\ge2g\), and every further tree adds at least
+\(2g\). Since \(2g\le L_0\) and \(F=K+C_0/L_0\), this proves the
+claim for \(K\ge2\). At \(K=1\) it remains to bound
+\begin{equation}
+ 2P-2g(F-1)\ge C_0(1-2g/L_0)+\delta+4g+4-\ceil{L_0/2}.
+ \tag{P'}\label{eq:P1}
+\end{equation}
+The right side increases with \(C_0\) and is positive at \(C_0=L_0/2\).
+If \(r\le20(g+1)\), then \(L_0\le(r-\delta)/2+g\le11g+10-\delta/2\).
+At \(C_0=L_0/6\) the right side is at least
+\(\delta+4g+7/2-L_0/3-g/3\ge(7\delta+1)/6>0\).
+\end{proof}
+
+\begin{proposition}[Infinite ranges]\label{prop:tail}
+There is no counterexample if \(g\ge12\) and
+\(3g(g-3)\ge4(r+2g+4)\), or if \(g\ge16\) and \(r\le20(g+1)\).
+\end{proposition}
+\begin{proof}
+In the first range, if \(F-1\le1/2\), Lemma~\ref{lem:tail} gives at
+least \(3g(g-3)/8\ge B_0/2\), contrary to \eqref{eq:T}.
+If \(F-1\ge1/2\), Lemma~\ref{lem:smallparents} gives
+\(S\ge g(1+3g/2)(F-1)\), and
+\(g(1+3g/2)\ge3g(g-3)/4\ge B_0\). Each case uses its own complete
+charge estimate. In the second range \(B_0\le22g+24\). Use the same
+split at \(1/6\): \(3g(g-3)/8\ge(22g+24)/6\) and
+\(g(1+3g/2)\ge22g+24\) for \(g\ge16\).
+Writing \(t=g-16\), their cleared differences are
+\(9t^2+173t+368\) and \(3t^2+54t+48\), respectively.
+\end{proof}
+
+
+For completeness, Table~\ref{tab:newton} records integer certificates for
+the polynomial signs in these estimates. For a polynomial \(p\) of
+coordinate degrees at most \(\nu_i\), successive univariate finite
+differences give
+\[
+ p(\mathbf n)=\sum_{0\le j_i\le\nu_i}
+    (\Delta_1^{j_1}\cdots\Delta_d^{j_d}p)(0)
+        \prod_i\binom{n_i}{j_i},\qquad n_i\in\mathbb Z_{\ge0}.
+\]
+This follows from \(\Delta\binom{n}{j}=\binom{n}{j-1}\), first in one
+coordinate and then in each of the others. All entries in the table are
+nonnegative. Thus these checks extend over the whole indicated orthant.
+\begin{table}[htbp]\centering\small
+\caption{Newton coefficients of cleared lower bounds. The variables in
+each expression are nonnegative integers in the displayed order, with
+the last index varying fastest. Here \(v=\delta-1\), \(q_*=q-2\) in the
+universal-deletion row, \(e=z-2\), and \(l=b-b'\).}\label{tab:newton}
+\begin{tabular}{@{}lll@{}}\toprule
+Estimate&Polynomial&Coefficients\\\midrule
+Number of final parents&\(9(12+t)-96\)&\(12,9\)\\
+Quadratic comparison&\(4g+6g^2-3g(g-3)\)&\(0,16,6\)\\
+Half threshold \((g,v)\)&\(2(1+v)+6g+7\)&\(9,2,6,0\)\\
+Sixth threshold&\(7(1+v)+1\)&\(8,7\)\\
+Sixth, final parents&\(9t^2+173t+368\)&\(368,182,18\)\\
+Sixth, matched parents&\(3t^2+54t+48\)&\(48,57,6\)\\
+Universal deletion \((g,q_*)\)&\(6-2g+(2+q_*)(1+2g)\)&\(8,1,2,2\)\\
+Large tree \((e,l)\)&\(4e+l\)&\(0,1,4,0\)\\
+Two large trees \((g,v)\)&\(1+v+2g+2\)&\(3,1,2,0\)\\\bottomrule
+\end{tabular}
+\end{table}
+For \(g=4j+i\), \(0\le i<4\), the remaining rounding check is
+\(g-2j+2-g/2=2+i/2\). For \(0\le g\le11\),
+\(3g^2-17g-16<72(g+1)\) because the difference is convex and negative at both
+endpoints. These observations also give direct checks on the finite
+endpoints of Proposition~\ref{prop:tail}.
+
+\section{Incidence and capacity inequalities}\label{sec:inc}
+Both finite certificates use the following incidence counts. The
+unit-charge bound \eqref{eq:E} also enters the positive-surplus proof in
+Section~\ref{sec:bridge} and is evaluated in Theorem~\ref{th:limit}.
+Throughout this section \(I_Z,O_Z\) refer to an assignment from \(J\).
+The mixed charge of \eqref{eq:M} remains available on the
+same forest. A class known to be dominated from one assignment can use
+its degree cap in the other, even if its incoming counts differ.
+
+\begin{lemma}[Reciprocal-degree bound {\cite[Lemmas~5.1 and~5.2]{PWlinear}}]\label{lem:recip}
+Let \(W_*\) count all pairs \((y,W)\) with \(y\in B'\) and \(W\) marked
+for \(y\). With \(m=b'-g\),
+\begin{equation}
+ D\{gs+1+(m/a)(1+p+c)\}\le W_*\le c(b-g+c).
+ \tag{Q}\label{eq:Q}
+\end{equation}
+\end{lemma}
+\begin{proof}
+If \(y\) marks \(w_y\) children, it has at least
+\(v_y=\max(0,D+1+d_y-w_y)\) good solo recipients by \eqref{eq:solo}.
+At a common recipient the payers for which it is good form a clique,
+by Lemma~\ref{lem:solo}. In a clique of size \(j\), each
+\(1/(1+d_y)\le1/j\). The sum of these weights over all good incidences
+is therefore at most \(|A|-c\), since the full witnesses receive none.
+For \(w_y\le D\) we have
+\[
+ \frac{v_y}{1+d_y}\ge1+\frac{D-w_y}{m}
+       \ge\frac{a}{m}\left(1-\frac{w_y}{D}\right)
+\]
+using \(1+d_y\le m\) and \(a=D+m\). The last right side is nonpositive
+for \(w_y>D\). Summing over \(b's+1\) payers gives the lower bound.
+Each witness of a marked child has \(B\)-degree at most \(b-g+c\) by
+Lemma~\ref{lem:degree}. Summing over the \(c\) witnesses gives the upper bound.
+\end{proof}
+
+\subsection{A seed omission and the unit charge}
+Wu and Peng \cite[Lemma~6.1]{WP10} forced an omission when
+\((r,b,b',g)=(10,5,4,0)\), so \(b-b'=1\). The same count applies
+whenever \(0<b-b'\le1+g\). Fix one inaccessible class outside \(\Bc'\).
+Its \(s\) vertices can receive at most \(s(b-1-g)<b's+1\) edges from
+\(B'\), by \eqref{eq:degrees}. Some forward vertex misses the class,
+so must omit its name. Choose \(J\) to contain this vertex. Define
+\[
+ z_0=\mathbf1_{\{0<b-b'\le1+g\}},\qquad
+ M_{\min}=\begin{cases}b& b>b'\text{ and }2b\ge r,\\ z_0&\text{otherwise}.\end{cases}
+\]
+Then \(\sum_J o_y\ge z_0\), \(M'\ge z_0\) and \(M\ge M_{\min}\) by
+Proposition~\ref{prop:universal}. In particular \(z_0=0\) imposes no
+omission. At \(u=2,\ c+u=a\), the two nonisolated trees use \(as-2\)
+vertices. If \(z_0=1\), the seed lists at least \(a+1\) accessible names.
+There must be a singleton in addition to the \(a\) core classes, and
+\eqref{eq:S} leaves room for only that vertex. Every payer with an omission
+lists the singleton and has exactly one omission. The seed is solo there,
+in a terminal class. Every other such payer is its neighbor, by the
+second exchange. Thus \(M\le1+d_B(\text{seed})\le b-1-g\). When
+\(2b\ge r\) this contradicts Proposition~\ref{prop:universal}.
+
+Select all \(J\)-solo hits at a multiply hit vertex, and the single
+\(J\)-hits at vertices with \(d_B>b-g\). A selected single recipient
+has a free other listed accessible name, since \(d_A<a-1\).
+Lemma~\ref{lem:solo} thus assigns every selected incidence to a marked
+child for its payer. Write \(j_Z\) for the number of selected recipients
+in \(Z\), and \(u_Z\) for the vertices with no \(J\)-solo apart from the
+excluded fixed witness in a full class. Put
+\[
+ b_0=b-g,\qquad C_Z=b_0+m(Z)-1,\qquad
+ l_Z=\ceil{O_Z/C_Z},\qquad \mu=\sum_Z O_Z .
+\]
+Here \(C_Z\ge1\) since \(b\ge b'>g\). The selected incidence identity is
+\begin{align}
+ n_Z&=O_Z-j_Z-u_Z,\qquad j_Z\ge l_Z,\qquad I_W\le C_{\mathrm{parent}(W)},\nonumber\\
+ \mu&\le(b'-g)x-gs-1,\qquad rN\le(r-1)\mu .\label{eq:assign}
+\end{align}
+Indeed the other occupied available places have one hit each.
+A selected recipient has degree at most \(C_Z\) into \(B\).
+An incoming payer meets the dominated child's witness, giving the parent
+cap, and cannot be assigned twice to that child. The upper bound on
+\(\mu\) follows from \eqref{eq:Jsolo}, since each assignment uses a
+different nonsolo class for its payer. Each selected vertex has at most
+\(r\) hits, so \(N\le\mu-\sum j_Z\le(1-1/r)\mu\).
+At a nonisolated class \(n_Z\le x+1-I_Z\), as in the matching proof.
+An isolated root contributes \(-u_Z\).
+
+\begin{proposition}[Unit charge]\label{prop:unit}
+There is a payment with required excess above \(b_0|A|\) at least
+\begin{equation}
+ r+1+gas+b_0p+M_{\min}+\mu .\tag{E}\label{eq:E}
+\end{equation}
+For each selected recipient in \(Z\) the excess is at most \(m(Z)-1\).
+An unselected occupied place has nonpositive excess. At a remaining place
+put \(D_Z=C_{\mathrm{parent}(Z)}\) when \(I_Z>0\), and \(D_Z=r\)
+otherwise. Its excess is at most \(D_Z-b_0\).
+\end{proposition}
+\begin{proof}
+Each payer in \(B\) gives one unit to each listed accessible class.
+For each assigned incidence give one extra unit in its assigned child,
+whether listed or unlisted. Split the class payment equally among all
+neighbors there. A listed assigned child has at least two such neighbors,
+since its witness is not a solo recipient. An unlisted one receives one
+unit and has a neighbor. Thus each edge carries at most one unit.
+The total is \(a(bs+1)+M+\mu\). Subtracting \(b_0(as-1-p)\)
+gives \eqref{eq:E}, using \(a+b_0=r+1\).
+Apply the degree bounds at selected recipients and at incoming children.
+An unselected occupied vertex is singly hit and has \(d_B\le b_0\).
+\end{proof}
+
+When \(B=B'\) no payer is solo at a full witness. Except for the \(I_Z\)
+surcharged payers every contribution there is at most one half.
+Consequently its excess is bounded also by
+\((D_Z+I_Z)/2-b_0\). An additional unhit vertex with any solo payer
+has \(d_B\le C_Z\). One without a solo obeys the half bound. Its cap is thus
+\[
+ \min\{D_Z-b_0,\ \max(m(Z)-1,(D_Z+I_Z)/2-b_0)\}.
+\]
+At an isolated root use \(\max(0,r/2-b_0)\) in this symmetric case,
+since a solo there is good and respects \(b_0\). With \(b>b'\) and a proved
+upper capacity \(s_{\max}\), at most \((b-b')s_{\max}\) light payers
+can exceed one half at a witness in addition to the surcharged ones.
+The witness cap can therefore be reduced to the smaller of \(D_Z-b_0\)
+and \((D_Z+I_Z+(b-b')s_{\max})/2-b_0\).
+At an isolated root in the asymmetric case \(r-b_0=a-1\) suffices.
+
+\emph{A fractional root comparison.}
+Take \(r=13,\ g=0,\ (b,b')=(7,5)\), so \(a=7,\ \beta=12,\ \delta=1\)
+and \(M_{\min}=7\). Give one short root two leaf children and two
+further short roots one leaf each. Here \(c=4\). At \(x=7\) consider
+amounts \(9,9\) on the first two edges and \(8,8\) on the two pair
+edges. These are their parent caps \(C_Z\), so \(\mu=34\) and
+\(\sum_Z j_Z\ge\ceil{18/9}+2\ceil{8/8}=4\).
+By \eqref{eq:N}, \(N\ge(a-b')x+c+2=20\). Summing \eqref{eq:assign}
+leaves at most \(34-4-20=10\) unhit places, including all unhit short
+places. The root fractions give \(F=(2+1+1)/5=4/5\). Even crediting
+all ten places at weight one leaves a shortfall in \eqref{eq:J}.
+Restoring the full allowance \(2c\) to both sides gives
+\[
+ 2c+(\beta+2)F+10=8+14(4/5)+10=146/5<33=2a+\beta+M_{\min}.
+\]
+
+\section{The finite positive-surplus bridge}\label{sec:bridge}
+Near the affine thresholds there need not be enough surplus for the
+large-\(g\) estimates of Section~\ref{sec:analytic}. The two full-class
+mixtures have different denominators. Keeping both allows short parent
+subtrees to use the larger saving in \eqref{eq:Cstrong}, while a medium
+subtree still cancels its transfers using the weaker mixture.
+
+\begin{proposition}[Three sizes of parent subtree]\label{prop:tiers}
+Put \(m_1=b'-g,\ m_2=b'+g\), and \(d_i=\floor{m_i/2}\).
+Use \(f_R=d_R/m_1\) for \(d_R\le d_1\), \(d_R/m_2\) for
+\(d_1<d_R\le d_2\), and \(1\) for \(d_R>d_2\).
+Let \(K_i\) count trees with \(d_R>d_i\), and \(C_0,C_1\) the full
+classes in small and medium trees. Then \(F=K_2+C_0/m_1+C_1/m_2\). Put
+\[
+ P=h-\begin{cases}
+ \min\{h,K_1+c-h,\floor{(c-C_0-K_1d_1+K_1)/2}\}& K_1>0,\\
+ 0&K_1=0 .
+ \end{cases}
+\]
+The inequalities \eqref{eq:W}, \eqref{eq:U}, \eqref{eq:J} hold with
+saving \(S=(3P-\min(P,u-K_1))(1+gs)/2\).
+\end{proposition}
+\begin{proof}
+Use the strong mixture \eqref{eq:Cstrong} in small trees and the weaker
+one in medium trees. Internal transfers have nonpositive net coefficient.
+In a small tree a matched child saves at least \(1+gs\). A matched child
+whose \emph{full} parent has at most \(d_1\) strict descendants earns
+\(3(1+gs)/2\): on the union of subtrees below these children use the
+strong mixture with \(\alpha=1/2\). Its coefficient of \(\ell\) is
+nonpositive. A boundary parent either has outgoing coefficient at most
+one half or uses its raw cap. The incoming coefficient is \(-1/2\).
+No such boundary edge comes from a short root. The union handles nested
+subtrees without charging an edge twice. A confirmed edge can use the mix
+even with zero incoming, while at an unconfirmed zero edge its two-unit
+cap remains available with the required nonnegative outgoing coefficient.
+
+By \eqref{eq:A} at most \(h-P\) matched edges have more than \(d_1\)
+descendants at their parent. Among the smaller ones at most \(u-K_1\)
+can have a short parent, and these are in small trees. Counting \(P\)
+of them gives the stated saving. The root proof in
+Proposition~\ref{prop:roots} still applies, since \(d_R\le m_2/2\)
+at every retained root.
+\end{proof}
+
+\begin{lemma}[Finite bridge]\label{lem:bridge}
+For \(1\le g\le15\), no counterexample has
+\(r\le r_{\max}=\max\{18(g+1),20g\}\).
+\end{lemma}
+\begin{proof}
+We give the finite ranges, the comparisons, and the recurrence evaluated
+by the companion verifier. Throughout this calculation \(p=0\) may be used
+in lower demands and upper capacities. In \eqref{eq:W} and \eqref{eq:U}
+the net coefficient of \(p\) on the demand side is
+\(\beta+h-2g>0\), and in \eqref{eq:J} the unweighted total of short
+places only increases when \(p\) is dropped.
+
+\emph{Integer ranges.} In addition to \(a=b'+g+\delta+1\) and
+\(h=\delta+2g+2\), the necessary ranges are
+\begin{gather*}
+ 1\le\delta\le\floor{(r_{\max}-6g-4)/3},\quad
+ 3g+\delta+2\le b'\le\floor{(r_{\max}-\delta)/2},\\
+ b'\le b\le r_{\max}-\delta-b',\quad h\le c\le a-2,\quad
+ \max(1,2h-c)\le u\le\min(c,\floor{(3z-1)/2}).
+\end{gather*}
+Write \(b_{\max}=r_{\max}-\delta-b'\). The first line uses \eqref{eq:G}
+and \(r\ge2b'+\delta\), so \(r\ge6g+7\). Both \(m_1\) and \(d_1\) are
+positive, and \(d_2-d_1=g\).
+The matching occupies \(2h\) classes in \(c+u\) nonisolated positions. The upper root bound is \eqref{eq:roots}. By \eqref{eq:Q},
+\[
+ 3\le s\le
+ \left\lfloor\frac{\floor{c(b_{\max}-g+c)/D}-1}{g}\right\rfloor .
+\]
+When \(u>z\), intersect with \(s\le\floor{(u-1)/(u-z)}\) by
+\eqref{eq:roots}. Thus no unbounded capacity is truncated numerically.
+
+\emph{Two initial comparisons.} At the single threshold \(d_2\), suppose
+there are \(K\) large trees and \(C_0\) small-tree fulls, so
+\(F=K+C_0/m_2\). For \(K=0\) these are \(F=c/m_2,\ P=h\).
+For \(1\le K\le\floor{c/(d_2+1)}\) one can use the relaxed mass interval
+\(0\le C_0\le c-K(d_2+1)\). Write \(B_{\max}=r_{\max}+2g+4\).
+First exclude \(F\le1\) and the part where
+\(B_{\max}(F-1)\le3g\floor{g/4}/2\) for \(g\ge12\), by \eqref{eq:T}
+and Lemma~\ref{lem:tail}. On the remaining integer interval compare
+\[
+ (1+3g/2)(2h-c+C_0+K(d_2-1))/2
+ \quad\text{and}\quad B_{\max}(K-1+C_0/m_2).
+\]
+The first lower-bounds the saving by \eqref{eq:A}, the second upper-bounds
+the available excess. If the first is at least the second at both endpoints,
+the comparison holds on every integer between them by affinity.
+For \(K=0\) use \(h(1+3g/2)\) as the saving. A degree range is dropped at
+this step only if the comparison covers every possible \(K\).
+
+\emph{Three-tier comparisons.}
+For fixed \(c,u\), enumerate \(0\le K_2\le K_1\le u\), distributing \(c\)
+fulls among \(u-K_1,\ K_1-K_2,\ K_2\) components in the respective
+intervals \([1,d_1],[d_1+1,d_2],[d_2+1,c]\). The totals \(C_0,C_1\)
+are integers. With no large component require \(C_0+C_1=c\).
+For fixed \(C_0,K_1,K_2\) set \(F_+\) using the largest medium mass
+allowed by the remaining total and the interval endpoints. Use \(F_-=F_+\)
+if \(K_2=0\). Otherwise the lower medium mass
+\((K_1-K_2)(d_1+1)\) suffices for \(F_-\).
+Let \(S_3\) be the saving in Proposition~\ref{prop:tiers},
+\(T_s=zs-1\), and let \(\widehat\beta=b'+b_{\max}\) for \(F_+>1\)
+and \(2b'\) otherwise. Before looping over \(b,s\), impose
+\begin{align*}
+ 2z+\widehat\beta+S_3
+ &\le(\widehat\beta+2)F_++\delta(T_s-(s-1)F_-),\\
+ 2z+\widehat\beta+h+2gT_s+S_3
+ &\le(\widehat\beta+h+2+2g(s-1))F_++s(u-F_+),\\
+ 2z+2b'+h+2gT_s+S_3
+ &\le(b's+1)F_++s\min(h,u).
+\end{align*}
+These relax \eqref{eq:J}, \eqref{eq:W}, \eqref{eq:U}. In the middle
+comparison the coefficient of \(F_+\) after collection is
+\(\widehat\beta+h+2-2g+(2g-1)s>0\). The endpoint for \(\widehat\beta\)
+maximizes the difference on the right in the first two comparisons.
+All three are affine in \(s\). A condition \(vs\ge w\) raises the lower
+endpoint to \(\ceil{w/v}\) for \(v>0\), lowers the upper endpoint to
+\(\floor{w/v}\) for \(v<0\), and empties the interval for \(v=0<w\).
+At \(v=0\) and \(w\le0\) it leaves the interval intact.
+
+For each surviving integer \(b,s,C_1\) evaluate the first two comparisons
+with actual \(\beta,F\) and with \(M_{\min}+z_0\) added to their demands.
+The first gives a lower bound on the unweighted number of unhit short
+vertices,
+\[
+ V_0=\max\!\left(0,
+ \left\lceil\frac{2z+\beta+M_{\min}+z_0+S_3-(\beta+2)F}{\delta}\right\rceil
+ \right).
+\]
+Put \(K_x=Dx+gs+c+2+z_0\), \(\tau_0=\min(c,\floor{(c+u)/2})\), and
+\[
+ H_0=c(b-g)+(c-u+1)^2+u-1,\qquad
+ \bar\mu=\min\{H_0,(b'-g)x-gs-1\}.
+\]
+A component with \(d\) fulls offers at most \(d(b-g+d)\) witness slots.
+Among \(u\) positive masses with sum \(c\), the largest sum of squares
+is attained at \((c-u+1,1,\ldots,1)\), by shifting a unit from a smaller
+nontrivial part to a largest one. Thus \(\mu\le H_0\), and it suffices
+to test \(1\le x\le\floor{(H_0-gs-c-2-z_0)/D}\). Require
+\begin{align*}
+ K_x&\le\tau_0(x+1),&
+ \bar\mu&\ge K_x+h+V_0,\\
+ rK_x&\le(r-1)\bar\mu,&
+ (a-2)\bar\mu&\ge r+1+gas+M_{\min}+(a-1)(K_x-c).
+\end{align*}
+The first comparison is the cover argument, the third is
+\eqref{eq:assign}. For the second, \(h\) disjoint positive edges require
+\(h\) distinct selected parent recipients, in addition to the unhit short
+vertices. For the fourth, \(c+\mu-N\) bounds the total number of witnesses,
+selected recipients and extra unhit vertices. Each costs at most \(a-1\)
+above baseline in \eqref{eq:E}. Subtract \(\mu\) from the two sides
+of that charge comparison and use \(K_x\le N\).
+
+\emph{Exact recurrence for the last components.}
+Enumerate every nondecreasing partition of each of the three masses into
+the specified number of parts in its size interval. For component edge
+counts \(d_i'\) one needs \(\sum_i\floor{(d_i'+1)/2}\ge h\).
+Use \(f=1/2\) at each nonisolated root and a half mixture at full
+classes. If a parent has \(d\) strict descendants, the additional full
+cost on a matched child, in half units and above the two-unit allowance,
+is at most
+\[
+ A(d)=-3-3gs+(2d-b'+g)
+ \begin{cases}s&2d>b'-g,\\1&2d\le b'-g.\end{cases}
+\]
+This is \eqref{eq:Cstrong} at \(1/2\), including its incoming and
+outgoing transfer coefficients separately. If the child is a leaf and
+\(d\le L_0\), replace \(A(d)\) by its minimum with
+\[
+ -2\{2+L_0-d+(s-1)\min(2g,L_0-d)\}+\min(b-g+d,b's+1).
+\]
+Indeed its witness saves \(L_0-d\), every other vertex saves at least
+\(\min(2g,L_0-d)\), and the final term pays for half the incoming
+transfers in half units. Write \(A(d,t)\) for this improved cost when
+the child has order \(t=1\), or \(A(d)\) otherwise. Define
+\(a_1(d,t)=A(d,t)\) on a designated match and
+\(a_0(d,t)=\max(0,A(d,t))\) elsewhere. In the latter case positive incoming
+certifies domination, while zero incoming permits the raw cap.
+
+Let \(T_n(i,j)\) be the maximum additional half-unit cost below a root of
+order \(n\), with \(i=1\) if it is already matched upwards and \(j\)
+designated edges strictly within its subtree. Impossible states have
+value \(-\infty\), and the initial finite value is \(T_1(i,0)=0\). For \(n>1\),
+\begin{equation}
+ T_n(i,j)=
+ \max\sum_{\ell=1}^v\bigl\{a_{\epsilon_\ell}(n-1,n_\ell)
+                         +T_{n_\ell}(\epsilon_\ell,j_\ell)\bigr\},
+ \tag{B}\label{eq:B}
+\end{equation}
+over ordered compositions \(\sum n_\ell=n-1,\ n_\ell\ge1\), with
+\(\epsilon_\ell\in\{0,1\}\), \(\sum\epsilon_\ell\le1-i\), and
+\(\sum(j_\ell+\epsilon_\ell)=j\). Every rooted tree has one of these child
+lists, and a matching uses at most one edge at a free root. Induction on
+\(n\) proves the recurrence. Convolve the \(T_{d_i'+1}(0,\cdot)\) by
+maximizing the sum at total matching size \(h\), giving \(T\). The
+component list is impossible if there is no such state. Otherwise put
+\(F_*=u/2,\ U_*=zs-1-(s-1)F_*\). Both bounds
+\begin{align*}
+ 2z+\beta+M_{\min}+z_0
+ &\le(\beta+2)F_*+\delta U_*+T/2,\\
+ 2z+\beta+M_{\min}+z_0
+ &\le(\beta+h+2)F_*-h-2gU_*+s\min(u,h)/2+T/2
+\end{align*}
+are necessary. The first uses the residual degree bound at every root.
+The second uses \eqref{eq:R}. Internal half transfers cancel.
+
+One may avoid evaluating \eqref{eq:B} if the following upper bound already
+fails the second comparison, even on dropping omissions and using \(u\)
+in place of \(\min(u,h)\). Put
+\(e(d)=(1-gs)/2+s\pos{d-L_0/2}-2\), \(d=\max_i d_i'\), and \(v=h-u\).
+The weak half mixture bounds a designated edge by \(e(d)\), or by
+\(e(d-1)\) if it has a full parent. With \(v\ge0\) at least \(v\)
+designated edges have a full parent. A valid cost in ordinary units is
+\[
+ (c-v)\pos{e(d)}+v\pos{e(d-1)}+v\min(0,e(d-1)).
+\]
+The same expression for \(v<0\) only increases the bound
+\(c\pos{e(d)}\), since \(e(d)\ge e(d-1)\). Unconfirmed edges may always
+pay their nonnegative part. All branches therefore upper-bound the actual
+charge.
+
+For a small example take \((g,r,b,b',c,u,s)=(1,18,8,8,10,2,3)\).
+Here \(h=6\), so both component orders must be even to fit the matching.
+The possible edge-count pairs are \((1,9),(3,7),(5,5)\). Evaluation of
+\eqref{eq:B} gives respective half-unit totals \(-4,-57,-72\).
+The reverse comparison has demand 20 and right side \(15+T/2\), excluding
+all three. This illustrates why taking a maximum over shapes is sufficient.
+
+The exact integer evaluation leaves 148 distinct tuples
+\((r,b,b',c,u,s)\) at \(g=1\) and eight at \(g=2\) before the component
+test. No tuple reaches it for \(3\le g\le15\).
+The recurrence and its preceding sufficient comparison exclude every
+admissible size allocation of each tuple. Table~\ref{tab:finite}
+records the two finite certificates together.
+\end{proof}
+
+
+\section{Zero surplus and the exact degree interval}\label{sec:zero}
+For \(r\le21\) and \(g=0\), \eqref{eq:Q} need not bound \(s\).
+We eliminate the infinite capacity variable by a different use of the
+forest. The full-class price interpolation \eqref{eq:priced} and the
+root recurrence \eqref{eq:rootDP} minimize the cost over an explicit
+price grid. A certified dominated child permits a negative full-class
+cost even if its mixed-charge transfer is zero. This certificate and the
+positive-surplus certificate of Section~\ref{sec:bridge} together give
+the exact KPW threshold through degree twenty-one.
+
+\subsection{A component with two classes}
+Suppose \(R\) has just one full child \(W\), a leaf, and \(R\) dominates
+it. The witness of \(W\) saves at least \(L_0-1\) against the mixed
+baseline \(\beta\), since \(d_B\le b-g+1\) and it receives no heavy solo.
+Other vertices respect baseline by terminality and this same degree cap.
+At the root subtracting \(O_R\) gives excess at most \(\delta U_R^J\)
+by the argument for \eqref{eq:J}. If \(O_R>0\), a nongood sender with a
+heavy solo has residual at most \(b-g+1\), and so saves at least \(L_0-1\)
+beyond its nonnegative individual allowance. Moreover \(O_R\le b-g+1\),
+since all its different payers meet the one witness. If \(O_R=0\) no
+outgoing fee is needed. In either case the two classes cost at most
+\[
+ \delta U_R^J+2-\sigma,\qquad
+ \sigma=1+L_0-\pos{b-b'-2g+2}.
+\]
+We can use the better of this bound and the fractional root fee plus the
+ordinary full allowance. Relative to \eqref{eq:J}, with unweighted empty
+counts, the fee drops by
+\(\pos{(\beta+2)f_R+\sigma}\) per confirmed pair.
+
+\subsection{Adaptive prices for transfers}
+If a source has a short parent, the reverse count can lose a whole class
+of \(s\) potential edges in that direction. Its loss has weight zero if
+that parent is given weight zero. This permits a choice between omitting a
+root and paying for the transfers it sends, with different choices on the
+different branches.
+
+\begin{proposition}[Adaptive transfer inequality]\label{prop:adaptive}
+Suppose a set of forest edges is certified genuinely dominated. Use
+\(\delta\) distinct certified children as sources, each having either a full
+parent or a short parent with \(f_R=1\). With admissible weights and
+full-class costs as below, every counterexample satisfies
+\begin{equation}
+ 2z+r+M_{\min}+z_0
+ \ \le\ \sum_R(r+2)f_R+\sum_{W\ {\rm full}}\text{additional cost at }W .
+ \tag{D}\label{eq:D}
+\end{equation}
+The minimum right side over the specified finite choices is computed by
+\eqref{eq:priced} and \eqref{eq:rootDP}.
+\end{proposition}
+\begin{proof}
+For this union \(H\) of \(\delta\) distinct full classes a short good
+recipient has residual excess at most \(\delta-2g-d_H\), by the same
+count of its other listed classes as in Lemma~\ref{lem:reverse}.
+At a nongood recipient \(d_B+d_H\le r\), giving excess at most
+\(\delta-d_H\). The total weighted hit count from \(H\) is at least
+\(\delta s(z-F)\), since every possibly missed short parent has weight
+zero. Hence \(\sum_R w_Re_R\le\delta(F-1-p)\).
+At each nonisolated root take a fraction \(f_R\) of its unconditional
+cap \(\beta+2\) and \(1-f_R\) of \(e_R+O_R\). Combining with
+\eqref{eq:M}, taking \(M+M'\ge M_{\min}+z_0\), and discarding \(rp\)
+gives \eqref{eq:D}. The additional cost is measured above two per full
+class and includes the price of the incoming transfer.
+
+Here are the explicit finite choices. Put
+\(\Lambda=\{0,\tfrac12,1\}\cup\{i/b':1\le i<b'\}\).
+For a child \(W\) of \(P\), set \(d=m(P)-1,\ C=b-g+d\). Its incoming
+price is \(\lambda\in\Lambda\). Let \(T_W(\lambda)\) be the minimum upper
+cost on its subtree, and put \(B_W(\alpha)=\sum_{X\ {\rm child\ of}\ W}
+T_X(\alpha)\), with empty sum zero. Set \(A_W(t)=t\) on a known
+dominated edge and \(A_W(t)=\max(0,t)\) on an unconfirmed edge. Define
+\[
+ t_0(\lambda)=\lambda C-
+    \mathbf1_{\{W\ {\rm leaf},\,d\le b'\}}(2+b'-d),\quad
+ t_\alpha(\lambda)=d-1-(b'+1)\alpha+\pos{\lambda+\alpha-1}C .
+\]
+Then
+\begin{equation}
+ T_W(\lambda)=\min\left\{
+ A_W(t_0(\lambda))+B_W(0),\
+ \min_{\substack{\alpha\in\Lambda\\d\le\alpha b'}}
+    \bigl(A_W(t_\alpha(\lambda))+B_W(\alpha)\bigr)\right\}.
+ \tag{D1}\label{eq:priced}
+\end{equation}
+The raw cap costs \(\lambda C\) since \(I_W\le C\) whenever positive.
+At a dominated leaf with \(d\le b'\), the witness saves \(b'-d\) against
+baseline and all other members respect it. Passing from baseline to the
+two-unit allowance saves two more. For the mixed choice use the weak
+mixture following \eqref{eq:Cstrong}, drop surplus savings, and use
+\(\ell\ge1\) with \(d-\alpha b'\le0\). The remaining incoming coefficient
+is \(\lambda+\alpha-1\) and the children inherit price \(\alpha\).
+On an unconfirmed edge zero incoming allows the raw two-unit bound with
+nonnegative outgoing coefficients, while positive incoming certifies
+domination. This proves the positive-part rule in both alternatives.
+An empty inner minimum is \(+\infty\).
+
+At a nonisolated root the cost of a choice \(f\in\Lambda\) is
+\(c_R(f)=(r+2)f+B_R(1-f)\). Count eligible sources at full parents
+first. If there are \(n_f\) of them put \(t_*=\max(0,\delta-n_f)\).
+Let \(a_R\) be the number of known children at root \(R\). Start a row
+\(V_0(0)=0,\ V_0(j)=+\infty\) for \(1\le j\le t_*\). For successive
+roots \(R\) update
+\begin{equation}
+ V_{i+1}(j')=\min_{\substack{j,f:\ j'=\min(t_*,\,j+a_R\mathbf1_{\{f=1\}})}}
+      \bigl(V_i(j)+c_R(f)\bigr).
+ \tag{D2}\label{eq:rootDP}
+\end{equation}
+The final entry at \(t_*\) is the minimum admissible right side.
+Isolated roots contribute zero. If only the existence of a matching of
+size \(h\) is known, use \(a_R=1,\ t_*=\max(0,u-2g-2)\) and treat all
+edges as unconfirmed. At most \(2g+2\) roots then retain positive weight, so
+at most that many matching edges have ineligible parents, leaving at least
+\(h-2g-2=\delta\) sources. This choice does not assume that an omitted root
+is actually matched. Complementation preserves \(\Lambda\), and all
+costs can be stored in integer units of \(1/(2b')\).
+\end{proof}
+
+\subsection{Positive supports and the two root recurrences}
+\begin{lemma}[Finite zero-surplus certificate]\label{lem:finite}
+For \(1\le r\le21,\ g=0\), no low-reachability forest satisfies the
+necessary incidence and charging inequalities.
+\end{lemma}
+\begin{proof}
+We specify the complete enumeration. Keeping \(g\) visible in the
+inequalities identifies their origin. Its value throughout this certificate
+is zero. Generate \(1\le b'\le b<r\) with \(b+b'<r\),
+\(2b'\ge a+2g+1\), and \(D+1\le a-2\). There are 147 entries counting
+the degree as part of the index. For instance the pairs \((b,b')\) at
+eleven are \((5,4),(5,5),(6,4),(7,3)\), and at twelve they are
+\((5,5),(6,4),(6,5),(7,4),(8,3)\). For each \(h\le c\le a-2\), build
+each unordered rooted tree on \(n\) vertices as a multiset of child trees
+of total order \(n-1\), starting with the one-vertex tree. Build the forest
+as a multiset of nontrivial trees with total \emph{edge} count \(c\).
+Taking multisets in a fixed size and shape order gives each isomorphism
+type once by induction. Isolated short roots enter through their total
+size and their unhit places. Keep \(3c+2u\le3a-1\) and maximum matching
+size at least \(h\). For a node already matched upwards take the sum of
+its free child optima. At a free node either keep this value or match
+one child downwards and replace that child's optimum by its occupied
+one, adding one. This computes the forest matching number \(t_0\).
+
+\emph{Static tests.} First apply the singleton omission test of
+Section~\ref{sec:inc} where applicable. Set \(k_0=3g+c+2+z_0\) and
+\(T=\sum_{PW} C_P\) over all child edges. Initially
+\(1\le x\le\floor{(T-k_0)/D}\), since \(K_3=Dx+k_0\le N\le\mu\le T\).
+Impose \(K_3\le t_0(x+1)\) and
+\(rK_3\le(r-1)\min\{T,(b'-g)x-3g-1\}\).
+All these give integer interval intersections, including their zero-slope
+cases. A finite upper capacity \(s_{\max}=\floor{(u-1)/(u-z)}\) is available
+from the root sizes when \(u>z\).
+With the two-tier fractions of Proposition~\ref{prop:roots}, put
+\[
+ E_0=2z+\beta+M_{\min}+z_0-(\beta+2)F .
+\]
+By \eqref{eq:J} at least \(L_s=\max(0,\ceil{E_0/\delta})\) short
+vertices are unhit. If \(e\) components are pairs, at least
+\(e_*=\max(0,h-(t_0-e))\) of them belong to any \(h\)-matching.
+There are also at least \(2h-c\) matched short parents. Hence at least
+\(\max(e_*,2h-c)\) short places are occupied. When \(s_{\max}\) exists,
+the total short size is at most \(zs_{\max}-1\). Apply the pair saving
+to the \(e_*\) guaranteed pairs and compare the required number of empty
+short places with the remaining short size. For example, seven pairs at
+\(r=21,\ (b,b')=(10,7)\) give \(z=5,\ h=6,\ s_{\max}=3,\ E_0=8\).
+At least six roots are occupied, leaving at most \(5\cdot3-1-6=8\) empty
+short places. Each confirmed pair reduces the original fee by \(40/7\).
+The necessary comparison \(8+6(40/7)\le4\cdot8\) fails.
+
+First evaluate \eqref{eq:D} using the existence of a matching only.
+If necessary try each matching of size \(h\), then the supersets of
+matchings still unresolved. A failing upper bound on any subset remains
+valid on every superset, since all its certified edges stay dominated.
+In the last application certify precisely the edges of the proposed
+positive support \(\mathcal P\) of the \(J\)-assignment. Each positive
+edge has at least one assigned payer, and all other incoming counts are
+zero. This support itself contains an \(h\)-matching by the cover proof
+of Proposition~\ref{prop:match}, which still applies when extra single
+incidences are selected.
+
+\emph{Support-specific tests.}
+On a support \(\mathcal P\) update the lower bound \(L_s\) for short
+empties by using all its confirmed two-class gains in \eqref{eq:J}.
+Distinct active parents require distinct selected places. With \(p_*\)
+active parents, including \(p_s\) short ones, require
+\[
+ K_3+p_*+L_s\le\mu\le
+ \min\left(\sum_{PW\in\mathcal P}C_P,(b'-g)x-3g-1\right),\qquad
+ K_3\le\tau_{\mathcal P}(x+1).
+\]
+The support matching number \(\tau_{\mathcal P}\) is computed by removing
+leaf matches successively. If \(s_{\max}\) exists also require
+\(L_s\le zs_{\max}-1-p_s\). All possible \(x\) now lie in an explicit
+finite interval, even when \(s\) has no upper bound.
+
+For fixed \(x\), put \(\mu_x=(b'-g)x-3g-1\).
+On an active edge from \(P\) use an integer amount in
+\([1,\min(C_P,\mu_x)]\), elsewhere amount zero. For a node \(v\) with
+incoming amount \(i\), set
+\[
+ \Phi_v(i)=\max_{\{i_w\}}
+ \left[\min\{o-\ceil{o/C_v},x+1-i\}
+              +\sum_{w\ {\rm child}}\Phi_w(i_w)\right],
+ \qquad o=\sum_w i_w\le\mu_x .
+ \tag{I}\label{eq:opt}
+\]
+In this display and below, a leaf has \(o=0\) and an empty sum. Thus its
+value is \(\min(0,x+1-i)\). On a nonisolated root use incoming zero.
+This is an upper bound for \(N\) by \eqref{eq:assign}, even though the
+total budget across different subtrees has been relaxed. A second bound
+for \(N+\#\{\text{unhit short places}\}\) replaces the local minimum
+at each root by \(o-\ceil{o/C_v}\), since adding the root empties cancels their
+local subtraction. At an isolated root the resulting contribution is zero.
+Write \(\widehat\Phi_R(0)\) for the second root optimum. All child terms
+remain the ordinary \(\Phi_w\) in its recurrence. An infeasible local
+maximum has value \(-\infty\). Every actual assignment therefore requires
+\[
+ \sum_R\Phi_R(0)\ge K_3,\qquad
+ \sum_R\widehat\Phi_R(0)\ge K_3+L_s .
+\]
+The two maxima may be attained by different assignments. Of the \(3\,790\)
+feasible \((\mathcal P,x)\) visits, the first inequality excludes
+\(3\,774\) and the second excludes all remaining 16. This exhausts the
+finite intervals for \(x\) at every capacity. Table~\ref{tab:finite}
+accounts for every exclusion.
+\end{proof}
+
+\begin{table}[htbp]\centering\small
+\caption{Finite certificates. At zero surplus each exclusion is counted
+at the first test that rules it out. A shape can give several supports
+and a support can give several integer values of \(x\). At positive
+surplus a tuple can give several component partitions.}\label{tab:finite}
+\begin{tabularx}{\linewidth}{@{}lYr@{}}\toprule
+Surplus & Quantity counted & Count\\\midrule
+\(g=0,\ 1\le r\le21\)&Degree and low pair \((r,b,b')\)&147\\
+&Parameter and rooted-forest shape&\(84\,009\)\\
+&Shapes excluded by singleton Hall test&\(1\,363\)\\
+&Shapes with empty initial \(x\)-interval&253\\
+&Shapes excluded by short capacity&\(1\,428\)\\
+&Shapes excluded by static signed-transfer tests&\(79\,345\)\\
+&Surviving shapes&\(1\,620\)\\\addlinespace[3pt]
+&Positive supports on surviving shapes&\(5\,138\)\\
+&Supports excluded by short capacity&\(2\,402\)\\
+&Supports remaining for the \(x\)-interval&\(2\,736\)\\\addlinespace[3pt]
+&Feasible \((\mathcal P,x)\) visits&\(3\,790\)\\
+&Excluded by the ordinary recurrence \eqref{eq:opt}&\(3\,774\)\\
+&Excluded by the simultaneous short-empty recurrence&16\\
+&Surviving \((\mathcal P,x)\) visits&0\\\midrule
+\(g=1\)&Tuples reaching the final component test&148\\
+\(g=2\)&Tuples reaching the final component test&8\\
+\(3\le g\le15\)&Tuples reaching the final component test&0\\
+\(1\le g\le15\)&Surviving component allocations&0\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{proof}[Proofs of Theorems~\ref{th:all} and~\ref{th:exact}]
+Lemma~\ref{lem:small} deals with \(s=1,2\). For \(s\ge3\),
+Theorem~\ref{th:high} leaves only \(\delta\ge1\).
+For \(g\ge1\), the conditions \(k\ge19r/18\) and \(k\ge1+21r/20\)
+are \(r\le18(g+1)\) and \(r\le20g\), respectively. Their union is
+covered by Lemma~\ref{lem:bridge} for \(g\le15\) and
+Proposition~\ref{prop:tail} for \(g\ge16\). At \(g=0\) the first
+condition entails \(r\le18\), covered by Lemma~\ref{lem:finite}. The
+second requires positive surplus. At \(r\le21\) every \(g\ge1\) is already covered by
+\(r\le18(g+1)\), and Lemma~\ref{lem:finite} handles \(g=0\). This proves
+the exact interval without assuming monotonicity of equitable
+choosability in the list size.
+
+The quadratic condition in Proposition~\ref{prop:tail} is
+\(3g^2-17g-16\ge4r\). For \(0\le g\le11\) it implies \(r<18(g+1)\),
+by the endpoint calculation in Section~\ref{sec:analytic}. Its positive
+root is \((17+\sqrt{48r+481})/6\), which gives the radical bound and
+its stated leading term. Since \(\sqrt{48r+481}\le\sqrt{48r}+22\)
+and \(\varepsilon r+1/(3\varepsilon)\ge\sqrt{4r/3}\), the real
+threshold \(r+1+(17+\sqrt{48r+481})/6\) is at most
+\((1+\varepsilon)r+8+1/(3\varepsilon)\). Integrality of \(k\) gives
+the claimed sufficient condition. Finally, for \(\gamma<1\) and fixed
+\(C\), arbitrarily large \(r\) have \(\gamma r+C\le r\). The identical
+\(r\)-lists on \(K_{r+1}\) then rule out that affine bound.
+\end{proof}
+
+
+\section{A three-path obstruction at zero surplus}\label{sec:example}
+The loss at a short parent in \eqref{eq:R} is inexpensive when its tree
+is long. At the same time successive disjoint pairs on a long path can
+account for many repeated solo hits using the same number of forward
+payers. We specify the incidence rows and evaluate the resulting bounds.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.6cm,y=.62cm,font=\small]
+\foreach \row/\last/\labelname in {3/13/R_1,2/13/R_2,1/3/R_3}{
+ \foreach \i in {1,...,\last}{
+   \pgfmathtruncatemacro{\prev}{\i-1}
+   \ifodd\i\draw[pine,line width=2.4pt] (\prev,\row)--(\i,\row);
+   \else\draw[black!60,line width=.55pt] (\prev,\row)--(\i,\row);\fi
+ }
+ \foreach \i in {1,...,\last}{\filldraw[fill=white,draw=black,line width=.55pt] (\i,\row) circle (2.25pt);}
+ \filldraw[fill=white,draw=black] (-.105,\row-.105) rectangle (.105,\row+.105);
+ \node[left=4pt] at (0,\row) {\(\labelname\)};
+}
+\node[right] at (13.55,3) {7 pairs};
+\node[right] at (13.55,2) {7 pairs};
+\node[right] at (3.55,1) {2 pairs};
+\filldraw[fill=white,draw=black] (-.105,-.105) rectangle (.105,.105);
+\node[right=4pt] at (0,0) {isolated short class, size \(2\)};
+\end{tikzpicture}
+\caption{The forest at \((r,b,b',s)=(4031,4000,18,3000)\). Short roots
+are squares. The 16 thick edges constitute a matching and each carries
+3374 assigned incidences. Including further domination on the thin edges
+tightens the adaptive test.}\label{fig:paths}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{th:limit}]
+Set \(p=g=0\), and use the three paths of Figure~\ref{fig:paths}.
+The 32 path classes form the core. Its three roots have size 2999
+and its 29 full classes have size 3000. With the isolated short class
+of size two, their total is \(as-1=95\,999\). Mark the consecutive
+disjoint pairs starting at each root. They give \(7+7+2=16\) edges,
+one more than the required \(h=15\).
+
+Partition \(B'\) into 5999 cliques of order nine and one clique of
+order ten. Their combined order is \(54\,001=b's+1\). Color successive
+vertices of the concatenated cliques cyclically with 18 names.
+Each clique uses distinct names, and exactly one name occurs 3001 times.
+Choose one representative \(y\) from each clique, indexed from 0 to
+5999. They form a maximal independent set \(J\) with \(x=3000\).
+Each representative lists all 32 core names and all 4000 inaccessible
+names. Prescribe one hit in each of the \(4000-18=3982\) outside
+inaccessible classes.
+
+Index the matched pairs by \(0\le j<16\) and set
+\[
+ A_j=\{(3374j+i)\bmod 6000:0\le i<3374\}.
+\]
+All \(y\in A_j\) share one solo recipient in parent \(j\).
+Give the other 2626 representatives distinct solo recipients different
+from it. Avoid the witness if that parent is full. In the child, each
+\(y\in A_j\) hits the witness and one other vertex, chosen cyclically
+from the 2999 nonwitnesses in the increasing order of \(y\in A_j\).
+Give the remaining representatives distinct solo recipients among the
+nonwitnesses. Since \(2627\le2999\), each prescription fits.
+Each such child nonwitness is used at most twice in the cyclic list and
+at most once as a solo. The maximum representative load is 3374, attained
+at shared recipients and corresponding witnesses.
+
+The consecutive residue blocks count each representative eight or nine
+times. More precisely \(16\cdot3374=8\cdot6000+5984\). Choose the
+ten-vertex clique at any of the 16 indices belonging to eight blocks.
+For a representative in clique \(C_y\) its prescribed degree is
+\[
+ |C_y|-1+3982+32+|\{j:y\in A_j\}|\le4031 .
+\]
+Each repeated parent hit is accounted for by the corresponding witness.
+There are \(2999-2627=372\) additional empty places in each parent,
+\(2999-2626=373\) in each child, and two at the isolated root.
+Prescribe \(M=4000\) omissions distributed one apiece among outside
+payers, with the isolated name replacing the omitted name. There are
+enough such payers. This gives \(M'=0\) on the forward lists in the
+scalar data. The outside prescription specifies omission counts.
+
+We give the direct arithmetic, also recorded in
+Table~\ref{tab:example}. The number of marked incidences is
+\(\mu=53\,984\). Counting all representative solo hits and subtracting
+\(|A|-c\) gives \(N=6000a-\mu-(as-1-c)=42\,046\). Thus
+\(Dx+c+2=42\,031\le N\le16(x+1)\), \(\mu\le b'x-1\), and
+\(rN\le(r-1)\mu\). Equivalently \(N=\mu-16-16(372+373)-2\).
+All assigned edge and selected recipient counts are below their degree
+caps. In \eqref{eq:Q} the scalar choice \(W_*=\mu\) lies between
+\(1001/4\) and \(116\,841\).
+
+For \eqref{eq:E} allow each full witness and each extra full empty place
+the excess \(m(P)-1\) of its forest parent \(P\), even on a thin edge.
+Give each shared recipient in a pair parent \(P\) its own excess
+\(m(P)-1\), and every short extra empty place \(a-1=31\).
+Explicitly, let \(d_Z^*=m(\mathrm{parent}(Z))-1\) for a full class,
+and \(d_Z^*=31\) at all short classes. Let \(v_Z\) count the additional
+unhit places specified above in class \(Z\). The receiving allowance is
+\[
+ \sum_{Z\ {\rm full}} d_Z^*
+ +\sum_{P\ {\rm pair\ parent}}(m(P)-1)+\sum_Z v_Zd_Z^*
+ =104\,986 .
+\]
+The demand is \(r+1+M+\mu=62\,016\).
+
+The root fractions are \(1,1,3/18\) on the paths, hence \(F=13/6\).
+Allow even \(S=(b'+2)c=580\) extra full-class savings and put
+\(E=2z+\beta+M+S=8604\). In \eqref{eq:J} the weighted unhit size is
+\((5/6)372+2=312\), giving excess allowance
+\((\beta+2)F+13\cdot312-E=4162\).
+For any \(h'\ge\delta\) sources in \eqref{eq:W}, moving their demand
+to the right gives at least
+\((\beta+2)F+\delta(F-1)-E=727/6\), even after discarding the
+nonnegative exceptional-parent term. In \eqref{eq:U}, \(h'\le c\)
+gives the lower slack \((b's+1)F-c-E=650\,215/6\).
+These computations include the ordinary matched choice \(h'=15\).
+In the adaptive comparison declare all 29 edges dominated. The 26
+full-parent edges already supply the 13 required sources. Applying
+\eqref{eq:priced} from the end of a path and minimizing its root fee
+gives \(35\,662/9\) for each length-13 path and \(648\) for the third.
+The right side of \eqref{eq:D} is therefore \(77\,156/9\). Subtracting
+\(2z+r+4000=8037\) leaves \(4823/9\).
+\end{proof}
+
+\begin{table}[htbp]\centering\small
+\caption{Three-path incidence data and margins. Margins are receiving
+allowance minus required payment. The root entries include the additional
+saving of 580.}\label{tab:example}
+\begin{tabularx}{\linewidth}{@{}Yl@{}}\toprule
+Quantity&Value\\\midrule
+\((r,k,b,b',a,\delta)\)&\((4031,4032,4000,18,32,13)\)\\
+\((c,u,z,h,s,x)\)&\((29,3,3,15,3000,3000)\)\\
+Path lengths and forward cliques&\((13,13,3),\quad 5999 K_9+K_{10}\)\\
+Marked incidences and net hits&\(53\,984,\quad 42\,046\)\\
+Unit charge \eqref{eq:E}&\(42\,970\)\\
+Root margins \eqref{eq:W}, \eqref{eq:U}, \eqref{eq:J}
+&\(\ge727/6,\ \ge650\,215/6,\ 4162\)\\
+Reciprocal interval \eqref{eq:Q}&\([1001/4,116\,841]\)\\
+Adaptive margin \eqref{eq:D} with all edges dominated&\(4823/9\)\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The obstruction concerns these inequalities for a single maximal
+independent transversal and scalar receiving capacities. The rows of
+other payers and the constraints from other transversals would have to
+hold simultaneously in a graph counterexample. The KPW conjecture remains
+open in general. A uniform threshold \(r+C\) with fixed \(C\), and a
+lower bound that would establish optimality of the square-root surplus,
+also remain open. Degree 22 is the first outside Theorem~\ref{th:exact}.
+
+\paragraph{Scope of the computation.}
+The exchanges, the short-root count, and the estimates in the infinite
+ranges are analytic. Lemmas~\ref{lem:bridge} and~\ref{lem:finite} use
+the exhaustive standard-library Python verifier
+\texttt{scripts/verify\_all\_delta.py}. It evaluates the recurrences with
+integers and exact fractions. It also constructs the representative rows
+of Theorem~\ref{th:limit}, computes the Newton coefficients in
+Table~\ref{tab:newton}, independently generates the forests of up to five
+edges by labeled parent lists, and tests the matching estimates on
+24\,184 matching/threshold choices in 204 forests of up to six edges.
+These small independently generated cases check the implementation. The
+exhaustiveness of the two certificates follows from the general recurrences
+and integer ranges in Sections~\ref{sec:bridge} and~\ref{sec:zero}.
+There is no Lean~4 formalization.
+
+\appendix
+\section{Matching and ordinary equitable coloring}\label{app:prereq}
+We prove Hall's principle and the ordinary equitable coloring theorem in
+the forms used above. For the latter we follow the double induction on
+palette size and order in Wu and Peng \cite[Appendix~A.2]{WP10},
+which uses the terminal exchanges of \cite{KK08,KKMS}.
+
+\begin{lemma}[Hall's matching principle {\cite{Hall}}]\label{app:hall}
+Let a finite bipartite graph have parts \(X,Y\). It admits a matching of
+all vertices of \(X\) if and only if \(|N(S)|\ge|S|\) for every
+\(S\subseteq X\).
+\end{lemma}
+\begin{proof}
+A matching gives distinct neighbors to every \(S\). Conversely take a
+maximum matching and suppose it misses \(v\in X\). Starting at \(v\),
+traverse unmatched edges to \(Y\) and matching edges back to \(X\).
+Let \(S,T\) be the reached vertices on the two sides. An unmatched
+vertex in \(T\) would give a simple alternating path whose reversal
+increases the matching. Thus all of \(T\) have distinct matched partners
+in \(S\setminus\{v\}\). Every neighbor of \(S\) is in \(T\), since an
+unmatched edge can be followed and the matched partner of a reached
+left vertex other than \(v\) was already reached. Hence
+\(|N(S)|=|T|<|S|\), a contradiction.
+\end{proof}
+
+\begin{appendixtheorem}[Hajnal--Szemer\'edi {\cite{HS}}]\label{app:hs}
+If \(H\) is a finite simple graph with \(\Delta(H)<h\), it has a proper
+coloring in any specified palette of \(h\ge1\) names in which class sizes
+differ by at most one, counting empty classes.
+\end{appendixtheorem}
+\begin{proof}
+Induct on \(h\), and for fixed \(h\) on the order \(j\). At \(h=1\) the
+graph is edgeless. At \(j\le h\) give distinct names. Otherwise color
+\(H\) minus one vertex by the inner induction and insert the vertex in
+a name absent from its neighborhood. Set \(d=\ceil{j/h}\ge2\).
+If \(h\) divides \(j-1\) this is balanced. In every unbalanced case
+one class has size \(d+1\), and the others have size \(d\) or \(d-1\),
+with at least one of size \(d-1\).
+
+Among proper colorings of this pattern maximize the number \(a_0\) of
+classes reaching a deficient class (size \(d-1\)). Use the move digraph
+as before, now with the whole common palette. If the excess reaches a
+deficit, shift backwards along such a path to balance. Otherwise write
+\(A,B\) for the accessible and inaccessible vertex unions, with
+\(b_0=h-a_0\) inaccessible names. Both counts are positive.
+Then \(|B|=b_0d+1\) and every vertex of \(B\) meets all \(a_0\) accessible
+classes. In particular the outer induction gives a balanced coloring of
+\(B-y\) in its \(b_0<h\) names for every \(y\in B\), since
+\(\Delta(H[B])\le h-1-a_0=b_0-1\). Its \(b_0d\) vertices give exactly
+\(d\) of each name.
+
+Define domination and terminality on the classes reaching a deficit,
+as in Section~\ref{sec:forest}, with the deficient classes as roots.
+If \(z\) in a terminal class \(Z\) has a solo payer \(y\in B\)
+and misses another accessible \(U\), choose a path from \(U\) to a deficit
+avoiding \(Z\). Replace \(z\) by \(y\), balance \(B-y\), and shift on
+the path before inserting \(z\) at \(U\). The sizes \(d-1,d,d+1\) now
+reduce to the balanced pattern \(d-1,d\). Thus every terminal solo
+recipient meets all \(a_0-1\) other accessible classes and has
+\(B\)-degree at most \(b_0\).
+
+Let \(a_1\) count the terminal accessible classes. We claim \(a_1\ge b_0\).
+Suppose \(a_1<b_0\). Order all deficient classes first, then append
+accessible names in an order in which each has an arc to an earlier name.
+If there is a nonterminal class, take the last such \(U\) and a terminal
+\(W\) dominated by \(U\), which exists by finite descent. A decreasing
+path from \(W\) to a deficit contains \(U\), so \(W\) occurs later.
+The class \(W\) cannot have an arc to any class earlier than \(U\),
+since that class has a decreasing path avoiding \(U\). Its possible
+accessible targets are \(U\) and later terminal classes other than
+\(W\), at most \(a_1\) in all. If all accessible classes are terminal,
+any \(W\) has at most \(a_1-1\) targets. In either case some terminal
+\(W\) has at most \(b_0-1\) accessible targets. Its vertices thus meet
+at least \(a_0-b_0\) other accessible classes and have \(B\)-degree
+at most \(2b_0-1\). Split one unit from each vertex of \(B\) among
+its neighbors in \(W\). A solo recipient receives at most \(b_0\)
+by the previous paragraph. All others receive at most
+\((2b_0-1)/2\). This gives \(b_0d+1\le b_0|W|\le b_0d\), proving
+the claim.
+
+Write \(b_1\) for the number of names reachable from the excess and
+\(B_1\) for their union. A vertex \(y\in B_1\) meets all \(b_0-b_1\)
+remaining inaccessible classes. If \(\sigma_y\) counts the terminal
+classes in which it has one neighbor, its degree is at least
+\[
+ a_0+(b_0-b_1)+d_{B_1}(y)+a_1-\sigma_y .
+\]
+It follows that \(\sigma_y\ge a_1-b_1+1+d_{B_1}(y)\). Extend the excess
+class to a maximal independent set \(J\) in \(B_1\). It has at least
+\(d+1\) vertices and its closed neighborhoods cover \(b_1d+1\).
+Since \(a_1\ge b_0\ge b_1\),
+\[
+ \sum_{y\in J}\sigma_y\ge(a_1-b_1)|J|+b_1d+1>a_1d .
+\]
+There are at most \(a_1d\) terminal vertices. Thus two distinct payers
+\(y_1,y_2\in J\) have the same terminal solo recipient \(z\in Z\).
+
+Balance \(B-y_1\), put \(y_1\) in place of \(z\), and set \(z\) aside.
+It meets each other accessible class and now meets \(y_1\) in \(Z\).
+As \(\Delta(H)<h\), some inaccessible name is free for \(z\). Inserting
+it there creates exactly one excess and preserves the size pattern.
+Every old accessible class other than \(Z\) has a path to a deficit
+avoiding \(Z\), by terminality. For \(Z\) use its own forest suffix, whose
+outgoing witness survives because \(z\) had no accessible move.
+The current class of \(y_2\) also reaches \(Z\), since \(z\) left and
+\(y_1,y_2\) are independent. This increases \(a_0\), contrary to its
+choice, and completes both inductions.
+\end{proof}
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\bibitem{ERT} P. Erd\H{o}s, A. L. Rubin and H. Taylor,
+Choosability in graphs, Proc. West Coast Conf. on Combinatorics, Graph
+Theory and Computing (Arcata, CA, 1979), \emph{Congr. Numer.}
+\textbf{26} (1980), 125--157.
+
+\bibitem{HS} A. Hajnal and E. Szemer\'edi,
+Proof of a conjecture of P. Erd\H{o}s, in \emph{Combinatorial Theory and
+Its Applications}, Vol.~II (P. Erd\H{o}s, A. R\'enyi and V. T. S\'os, eds.),
+Colloq. Math. Soc. J\'anos Bolyai \textbf{4}, North-Holland, Amsterdam,
+1970, 601--623.
+
+\bibitem{Hall} P. Hall, On representatives of subsets,
+\emph{J. Lond. Math. Soc.} \textbf{s1-10} (1935), no.~1, 26--30.
+\doi{10.1112/jlms/s1-10.37.26}.
+
+\bibitem{KK08} H. A. Kierstead and A. V. Kostochka,
+A short proof of the Hajnal--Szemer\'edi theorem on equitable colouring,
+\emph{Combin. Probab. Comput.} \textbf{17} (2008), no.~2, 265--270.
+\doi{10.1017/S0963548307008619}.
+
+\bibitem{KK13} H. A. Kierstead and A. V. Kostochka,
+Equitable list coloring of graphs with bounded degree,
+\emph{J. Graph Theory} \textbf{74} (2013), no.~3, 309--334.
+\doi{10.1002/jgt.21710}.
+
+\bibitem{KKMS} H. A. Kierstead, A. V. Kostochka, M. Mydlarz and
+E. Szemer\'edi, A fast algorithm for equitable coloring,
+\emph{Combinatorica} \textbf{30} (2010), no.~2, 217--224.
+\doi{10.1007/s00493-010-2483-5}.
+
+\bibitem{KKXplanar} H. A. Kierstead, A. Kostochka and Z. Xiang,
+Equitable list coloring of planar graphs with given maximum degree,
+\emph{J. Graph Theory} \textbf{108} (2025), no.~4, 832--838.
+\doi{10.1002/jgt.23203}.
+
+\bibitem{KKXsparse} H. A. Kierstead, A. Kostochka and Z. Xiang,
+Equitable list coloring of sparse graphs, \emph{Discrete Math.}
+\textbf{349} (2026), no.~5, Article 114981.
+\doi{10.1016/j.disc.2026.114981}.
+
+\bibitem{KKXDP} H. A. Kierstead, A. Kostochka and Z. Xiang,
+An introduction to equitable DP coloring of graphs, 2026.
+\href{https://arxiv.org/abs/2605.17783}{arXiv:2605.17783}.
+
+\bibitem{KPW} A. V. Kostochka, M. J. Pelsmajer and D. B. West,
+A list analogue of equitable coloring, \emph{J. Graph Theory}
+\textbf{44} (2003), no.~3, 166--177. \doi{10.1002/jgt.10137}.
+
+\bibitem{Pelsmajer} M. J. Pelsmajer, Equitable list-coloring for graphs
+of maximum degree 3, \emph{J. Graph Theory} \textbf{47} (2004), no.~1,
+1--8. \doi{10.1002/jgt.20011}.
+
+\bibitem{PW8} Q. Peng and P. Wu, Equitable list coloring at maximum
+degree eight, preprint, December 2026. \doi{10.5281/zenodo.25036382}.
+
+\bibitem{PWlinear} Q. Peng and P. Wu, Asymptotic equitable list coloring
+at linear order, preprint, December 2026. \doi{10.5281/zenodo.25008730}.
+
+\bibitem{PWall} Q. Peng and P. Wu, Asymptotic equitable list coloring
+for graphs of arbitrary order, preprint, December 2026.
+\doi{10.5281/zenodo.25010591}.
+
+\bibitem{PWstrong} Q. Peng and P. Wu, Strongly equitable list coloring
+with a polynomial surplus, preprint, December 2026.
+\doi{10.5281/zenodo.25017055}.
+
+\bibitem{PWsupport} Q. Peng and P. Wu, Strongly equitable list coloring
+under local density, clique, or fractional coloring bounds, preprint,
+December 2026. \doi{10.5281/zenodo.25041708}.
+
+\bibitem{WL} W.-F. Wang and K.-W. Lih, Equitable list coloring of graphs,
+\emph{Taiwanese J. Math.} \textbf{8} (2004), no.~4, 747--759.
+\doi{10.11650/twjm/1500407716}.
+
+\bibitem{WP10} P. Wu and Q. Peng, Equitable list coloring at maximum
+degrees nine and ten, preprint, December 2026.
+\doi{10.5281/zenodo.25087613}.
+\end{thebibliography}
+\end{document}
+
